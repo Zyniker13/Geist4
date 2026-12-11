@@ -1,51 +1,20 @@
-# swift-tar M0 expected-failures.txt
+# swift-tar expected-failures.txt
 #
 # One line per archive that is expected to fail the harness for now.
-# Format: <source>/<file>	<reason>
+# Format: <source>/<file>\t<reason>
 # The harness FAILS if a listed archive starts passing, so this list
-# only ever shrinks. At M0 the reader is a stub, so every archive fails.
+# only ever shrinks.
 #
-# 43 archives listed.
-fixtures/ustar.tar	reader not implemented (M0 stub)
-fixtures/gnu.tar	reader not implemented (M0 stub)
-fixtures/pax.tar	reader not implemented (M0 stub)
-fixtures/empty.tar	reader not implemented (M0 stub)
-go/file-and-dir.tar	reader not implemented (M0 stub)
-go/gnu-incremental.tar	reader not implemented (M0 stub)
-go/gnu-long-nul.tar	reader not implemented (M0 stub)
-go/gnu-multi-hdrs.tar	reader not implemented (M0 stub)
-go/gnu-nil-sparse-data.tar	reader not implemented (M0 stub)
-go/gnu-nil-sparse-hole.tar	reader not implemented (M0 stub)
-go/gnu-not-utf8.tar	reader not implemented (M0 stub)
-go/gnu-sparse-big.tar	reader not implemented (M0 stub)
-go/gnu-utf8.tar	reader not implemented (M0 stub)
-go/gnu.tar	reader not implemented (M0 stub)
-go/hardlink.tar	reader not implemented (M0 stub)
-go/hdr-only.tar	reader not implemented (M0 stub)
-go/invalid-go17.tar	reader not implemented (M0 stub)
-go/issue10968.tar	reader not implemented (M0 stub)
-go/issue11169.tar	reader not implemented (M0 stub)
-go/issue12435.tar	reader not implemented (M0 stub)
-go/neg-size.tar	reader not implemented (M0 stub)
-go/nil-uid.tar	reader not implemented (M0 stub)
-go/pax-bad-hdr-file.tar	reader not implemented (M0 stub)
-go/pax-bad-mtime-file.tar	reader not implemented (M0 stub)
-go/pax-global-records.tar	reader not implemented (M0 stub)
-go/pax-multi-hdrs.tar	reader not implemented (M0 stub)
-go/pax-nil-sparse-data.tar	reader not implemented (M0 stub)
-go/pax-nil-sparse-hole.tar	reader not implemented (M0 stub)
-go/pax-nul-path.tar	reader not implemented (M0 stub)
-go/pax-nul-xattrs.tar	reader not implemented (M0 stub)
-go/pax-path-hdr.tar	reader not implemented (M0 stub)
-go/pax-pos-size-file.tar	reader not implemented (M0 stub)
-go/pax-records.tar	reader not implemented (M0 stub)
-go/pax-sparse-big.tar	reader not implemented (M0 stub)
-go/pax.tar	reader not implemented (M0 stub)
-go/sparse-formats.tar	reader not implemented (M0 stub)
-go/star.tar	reader not implemented (M0 stub)
-go/trailing-slash.tar	reader not implemented (M0 stub)
-go/ustar-file-devs.tar	reader not implemented (M0 stub)
-go/ustar-file-reg.tar	reader not implemented (M0 stub)
-go/ustar.tar	reader not implemented (M0 stub)
-go/v7.tar	reader not implemented (M0 stub)
-go/xattrs.tar	reader not implemented (M0 stub)
+# At M2 the reader handles ustar, v7, GNU (long names/links) and pax
+# (extended and global headers). The only archives that still fail are
+# the sparse ones (GNU 'S' and pax GNU.sparse.*), which are M3.
+#
+# 8 archives listed.
+go/gnu-incremental.tar	sparse (M3)
+go/gnu-nil-sparse-data.tar	sparse (M3)
+go/gnu-nil-sparse-hole.tar	sparse (M3)
+go/gnu-sparse-big.tar	sparse (M3)
+go/pax-nil-sparse-data.tar	sparse (M3)
+go/pax-nil-sparse-hole.tar	sparse (M3)
+go/pax-sparse-big.tar	sparse (M3)
+go/sparse-formats.tar	sparse (M3)

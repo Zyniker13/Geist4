@@ -15,6 +15,8 @@ package main
 import (
 	"archive/tar"
 	"bufio"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -27,19 +29,20 @@ import (
 )
 
 type header struct {
-	Name       string            `json:"name"`
-	Linkname   string            `json:"linkname,omitempty"`
-	Mode       int64             `json:"mode"`
-	Uid        int               `json:"uid"`
-	Gid        int               `json:"gid"`
-	ModTimeSec int64             `json:"mod_time_sec"`
-	ModTimeNan int64             `json:"mod_time_nan,omitempty"`
-	Typeflag   string            `json:"typeflag"`
-	Size       int64             `json:"size"`
-	Devmajor   int64             `json:"devmajor,omitempty"`
-	Devminor   int64             `json:"devminor,omitempty"`
-	Format     string            `json:"format"`
-	PAXRecords map[string]string `json:"pax_records,omitempty"`
+	Name          string            `json:"name"`
+	Linkname      string            `json:"linkname,omitempty"`
+	Mode          int64             `json:"mode"`
+	Uid           int               `json:"uid"`
+	Gid           int               `json:"gid"`
+	ModTimeSec    int64             `json:"mod_time_sec"`
+	ModTimeNan    int64             `json:"mod_time_nan,omitempty"`
+	Typeflag      string            `json:"typeflag"`
+	Size          int64             `json:"size"`
+	Devmajor      int64             `json:"devmajor,omitempty"`
+	Devminor      int64             `json:"devminor,omitempty"`
+	Format        string            `json:"format"`
+	PAXRecords    map[string]string `json:"pax_records,omitempty"`
+	ContentSHA256 string            `json:"content_sha256,omitempty"`
 }
 
 type archive struct {
@@ -164,20 +167,30 @@ func readArchive(path string) archive {
 			arc.Error = err.Error()
 			break
 		}
+		var contentSHA string
+		if hdr.Size > 0 {
+			h := sha256.New()
+			if _, err := io.Copy(h, tr); err != nil {
+				arc.Error = err.Error()
+				break
+			}
+			contentSHA = hex.EncodeToString(h.Sum(nil))
+		}
 		arc.Entries = append(arc.Entries, header{
-			Name:       hdr.Name,
-			Linkname:   hdr.Linkname,
-			Mode:       int64(hdr.Mode),
-			Uid:        hdr.Uid,
-			Gid:        hdr.Gid,
-			ModTimeSec: hdr.ModTime.Unix(),
-			ModTimeNan: int64(hdr.ModTime.Nanosecond()),
-			Typeflag:   string(hdr.Typeflag),
-			Size:       hdr.Size,
-			Devmajor:   hdr.Devmajor,
-			Devminor:   hdr.Devminor,
-			Format:     hdr.Format.String(),
-			PAXRecords: hdr.PAXRecords,
+			Name:          hdr.Name,
+			Linkname:      hdr.Linkname,
+			Mode:          int64(hdr.Mode),
+			Uid:           hdr.Uid,
+			Gid:           hdr.Gid,
+			ModTimeSec:    hdr.ModTime.Unix(),
+			ModTimeNan:    int64(hdr.ModTime.Nanosecond()),
+			Typeflag:      string(hdr.Typeflag),
+			Size:          hdr.Size,
+			Devmajor:      hdr.Devmajor,
+			Devminor:      hdr.Devminor,
+			Format:        hdr.Format.String(),
+			PAXRecords:    hdr.PAXRecords,
+			ContentSHA256: contentSHA,
 		})
 	}
 	return arc

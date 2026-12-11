@@ -1,0 +1,11 @@
+{
+  "comment": "Malformed archives that must each give a specific error. The reader must throw TarError.malformed with the recorded message; it must never crash or hang. Generated alongside the Go corpus; the Go oracle reports the generic 'archive/tar: invalid tar header' for all of these, but the reader reports the specific field that failed.",
+  "issue10968.tar": { "error": "invalid tar header" },
+  "issue11169.tar": { "error": "invalid tar header" },
+  "issue12435.tar": { "error": "invalid tar header" },
+  "neg-size.tar": { "error": "invalid tar header" },
+  "pax-bad-hdr-file.tar": { "error": "invalid PAX record: missing newline" },
+  "pax-bad-mtime-file.tar": { "error": "invalid PAX mtime" },
+  "pax-nul-path.tar": { "error": "invalid PAX record" },
+  "pax-nul-xattrs.tar": { "error": "invalid PAX record" }
+}
