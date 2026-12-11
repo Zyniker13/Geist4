@@ -124,7 +124,6 @@ public struct TarHeader: Sendable, Equatable {
         let linkName = TarHeader.parseString(block[157..<257])
         let userName = TarHeader.parseString(block[265..<297])
         let groupName = TarHeader.parseString(block[297..<329])
-        let prefix = TarHeader.parseString(block[345..<500])
         guard let devMajor = TarHeader.parseNumeric(block[329..<337]) else {
             throw TarError.malformed("invalid devmajor field")
         }
@@ -133,11 +132,38 @@ public struct TarHeader: Sendable, Equatable {
         }
 
         // Detect the format from the magic and version fields.
-        let format = TarHeader.detectFormat(block: block)
+        var format = TarHeader.detectFormat(block: block)
 
-        // Join the ustar prefix and name.
+        // Parse the format-specific fields, mirroring Go's readHeader switch.
+        // `prefix` is the field joined onto the name: it is set for USTAR,
+        // PAX, and STAR blocks, and for GNU blocks only in the pre-Go1.8
+        // fallback (see golang.org/issues/12594 and /21005).
+        var prefix = ""
+        if format.contains(.ustar) || format.contains(.pax) {
+            prefix = TarHeader.parseString(block[345..<500])
+        } else if format.contains(.star) {
+            prefix = TarHeader.parseString(block[345..<476])
+        } else if format.contains(.gnu) {
+            // GNU: parse atime and ctime. A field is parsed only when its
+            // first byte is non-zero; if a parsed field fails, fall back to
+            // the pre-Go1.8 behavior of treating the atime/ctime region as
+            // the USTAR prefix field, and mark the format unknown.
+            let atime = block[345..<357]
+            let ctime = block[357..<369]
+            let atimeOK = atime.first == 0 || TarHeader.parseNumeric(atime) != nil
+            let ctimeOK = ctime.first == 0 || TarHeader.parseNumeric(ctime) != nil
+            if !(atimeOK && ctimeOK) {
+                let p = TarHeader.parseString(block[345..<500])
+                if TarHeader.isASCII(p) {
+                    prefix = p
+                }
+                format = .unknown
+            }
+        }
+
+        // Join the prefix and name, mirroring Go's unconditional join.
         let name: String
-        if format.contains(.ustar) && !prefix.isEmpty {
+        if !prefix.isEmpty {
             name = prefix + "/" + rawName
         } else {
             name = rawName
@@ -197,12 +223,24 @@ public struct TarHeader: Sendable, Equatable {
     }
 
     /// Parse a string field: the bytes up to the first NUL, or the whole
-    /// field if there is no NUL. Mirrors Go's `parser.parseString`.
+    /// field if there is no NUL. Mirrors Go's `parser.parseString`, which
+    /// returns the raw bytes; the oracle then decodes them as UTF-8 with
+    /// U+FFFD replacement for invalid sequences, so we do the same.
     static func parseString(_ b: ArraySlice<UInt8>) -> String {
-        if let nul = b.firstIndex(of: 0) {
-            return String(bytes: b[b.startIndex..<nul], encoding: .isoLatin1) ?? ""
+        let end = b.firstIndex(of: 0) ?? b.endIndex
+        return String(decoding: b[b.startIndex..<end], as: UTF8.self)
+    }
+
+    /// Whether a string is pure ASCII with no NUL bytes, mirroring Go's
+    /// `isASCII`. Used by the GNU prefix fallback to decide whether the
+    /// atime/ctime region looks like a USTAR prefix field.
+    static func isASCII(_ s: String) -> Bool {
+        for u in s.unicodeScalars {
+            if u.value >= 0x80 || u.value == 0x00 {
+                return false
+            }
         }
-        return String(bytes: b, encoding: .isoLatin1) ?? ""
+        return true
     }
 
     /// Parse an octal field: trim spaces and NULs, then parse as base 8.
