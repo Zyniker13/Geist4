@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M8 (documentation and 0.1.0) — README, CHANGELOG, and example tests done; tagging next.
-- **Last done:** M8 — README API guide, `ReadmeExamplesTests.swift` (7 tests, all README examples verified against the real API, including a tested `.tar.gz` round-trip), `CHANGELOG.md`.
-- **Next step:** tag `v0.1.0` on a green-CI commit, then list "Move to BITS-Freeware" under Needs the Maintainer.
+- **Current milestone:** M8 (documentation and 0.1.0) — done: README, CHANGELOG, example tests, and the `v0.1.0` tag.
+- **Last done:** M8 — README API guide, `ReadmeExamplesTests.swift` (7 tests), `CHANGELOG.md`, tag `v0.1.0` on `7221932` (CI green on both platforms).
+- **Next step:** swift-tar is complete; the only remaining item is moving the repository to BITS-Freeware (Needs the Maintainer).
 - **Blocked on:** nothing.
 
 ## M8 progress
@@ -27,10 +27,11 @@
 
 ## Needs the Maintainer
 
-- Nothing yet.
+- Move the repository to BITS-Freeware (the project is done and tagged `v0.1.0`).
 
 ## Log
 
+- 2026-12-12: M8 done: tagged `v0.1.0` on `7221932` (CI green both platforms); swift-tar complete.
 - 2026-12-12: M8: README API guide + 7 example tests (incl. tested .tar.gz round-trip) + CHANGELOG.
 - 2026-12-12: M7 performance: benchmark script, Python comparison, docs/PERF.md, quick mode in check.sh.
 - 2026-12-12: M6 complete: fixture-tree oracle (62 entries), Linux stat fix, 74 tests.
