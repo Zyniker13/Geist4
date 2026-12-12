@@ -73,6 +73,52 @@ final class TarExtractorTests: XCTestCase {
         }
     }
 
+    /// Each committed fixture must extract to the tree tarfile produces under
+    /// the data filter (specials skipped, recorded in the fixtures section of
+    /// unsafe-archives.json). The extractor must reproduce kind, mode,
+    /// linkname, content, and mtime for every entry.
+    func testFixturesExtractToOracleTree() throws {
+        let jsonURL = repoRoot.appendingPathComponent("Tests/Fixtures/unsafe-archives.json")
+        let data = try Data(contentsOf: jsonURL)
+        guard let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let fixtures = obj["fixtures"] as? [String: [[String: Any]]] else {
+            XCTFail("unsafe-archives.json has no fixtures section")
+            return
+        }
+        var failures: [String] = []
+        var checked = 0
+        for (fmt, wantTree) in fixtures.sorted(by: { $0.key < $1.key }) {
+            let url = repoRoot.appendingPathComponent("Tests/Fixtures/\(fmt).tar")
+            guard let arc = try? Data(contentsOf: url) else {
+                failures.append("\(fmt).tar: missing on disk")
+                continue
+            }
+            let all = (try? TarReader().read([UInt8](arc))) ?? []
+            // The oracle tree skips specials (the data filter refuses them);
+            // the extractor must produce the same tree from the rest.
+            let entries = all.filter { entry in
+                entry.typeFlag != 0x33 && entry.typeFlag != 0x34 && entry.typeFlag != 0x36
+            }
+            let dest = FileManager.default.temporaryDirectory
+                .appendingPathComponent("swift-tar-m6-\(fmt)-\(UUID().uuidString)")
+            defer { try? FileManager.default.removeItem(at: dest) }
+            do {
+                try TarExtractor().extract(entries, to: dest)
+                if let f = Self.compareTree(dest: dest, want: wantTree) {
+                    failures.append("\(fmt).tar: \(f)")
+                } else {
+                    checked += wantTree.count
+                }
+            } catch {
+                failures.append("\(fmt).tar: \(error), want tree")
+            }
+        }
+        print("== M6 fixture trees: \(checked) entries compared ==")
+        if !failures.isEmpty {
+            XCTFail("M6 fixture-tree failures:\n" + failures.joined(separator: "\n"))
+        }
+    }
+
     /// The committed fixture archives contain a FIFO and device files, which
     /// the data filter refuses. TarExtractor must refuse them too, with
     /// specialFile, before writing anything.

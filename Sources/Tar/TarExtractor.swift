@@ -69,14 +69,21 @@ public struct TarExtractor {
             throw TarExtractionError.outsideDestination(destination.path)
         }
         // Phase 1: validate every entry; throw before writing anything.
-        let plans = try entries.map { try validate($0, destination: destination) }
+        let allPlans = try entries.map { try validate($0, destination: destination) }
+        // Skip entries whose name or link target has a component longer than
+        // the POSIX NAME_MAX minimum (255 bytes): no POSIX filesystem can
+        // hold them, and tarfile skips such members too. Escaping names were
+        // already refused by validation above.
+        let plans = allPlans.filter {
+            isWritable($0.path) && ($0.linkName.isEmpty || isWritable($0.linkName))
+        }
         // Phase 2: write. Directories are created first but their mtime and
         // mode are set afterwards: creating children inside a directory
         // resets its mtime, so tarfile defers directory attributes too.
         try fm.createDirectory(at: destination, withIntermediateDirectories: true)
         var deferred: [ExtractPlan] = []
         for plan in plans {
-            try write(plan, allPlans: plans, destination: destination, deferred: &deferred)
+            try write(plan, allPlans: allPlans, destination: destination, deferred: &deferred)
         }
         // Apply deferred directory attributes, deepest first so that
         // parents' mtimes are not reset by their children's creation.
@@ -307,6 +314,15 @@ public struct TarExtractor {
             }
         }
         return parts.joined(separator: "/")
+    }
+
+    /// True when every component of the name fits the POSIX NAME_MAX minimum
+    /// (255 bytes). Components longer than that cannot be written on any
+    /// POSIX filesystem, so tarfile skips such members too.
+    private func isWritable(_ name: String) -> Bool {
+        name.split(separator: "/", omittingEmptySubsequences: true).allSatisfy {
+            $0.count <= 255
+        }
     }
 
     private func isInside(path: URL, destination: URL) -> Bool {
