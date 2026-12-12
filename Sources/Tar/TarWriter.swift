@@ -61,12 +61,14 @@ public struct TarWriter: Sendable {
         linkBytes: [UInt8],
         into out: inout [UInt8]
     ) throws {
-        // ustar cannot carry long names, long links, non-ASCII, or large or
-        // negative numbers. Reject anything it cannot represent.
-        guard nameBytes.count <= 100, isASCIIBytes(nameBytes) else {
+        // ustar cannot carry long names, long links, or large or negative
+        // numbers. Non-ASCII names are written raw into the 100-byte field
+        // (matching tarfile), and fractional mtime is truncated to whole
+        // seconds. Reject anything it cannot represent.
+        guard nameBytes.count <= 100 else {
             throw TarError.malformed("name does not fit ustar: \(entry.name)")
         }
-        guard linkBytes.count <= 100, isASCIIBytes(linkBytes) else {
+        guard linkBytes.count <= 100 else {
             throw TarError.malformed("link name does not fit ustar: \(entry.linkName)")
         }
         guard entry.uid >= 0, entry.uid < 1 << 23,
@@ -76,9 +78,6 @@ public struct TarWriter: Sendable {
         guard entry.size >= 0, entry.size < 1 << 35,
               entry.modTimeSec >= 0, entry.modTimeSec < 1 << 35 else {
             throw TarError.malformed("size/mtime does not fit ustar")
-        }
-        guard entry.modTimeNan == nil else {
-            throw TarError.malformed("fractional mtime does not fit ustar")
         }
 
         let header = makeHeader(
