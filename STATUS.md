@@ -1,25 +1,25 @@
 # Status
 
-- **Current milestone:** M3 (sparse files) — done, pending push + CI.
-- **Last done:** M3 — reader: old-GNU `S` (extended sparse headers) and pax 0.0/0.1/1.0, read to full contents with holes as zero bytes plus the data regions; malformed maps throw.
-- **Next step:** push, confirm CI green, then M4 (streaming reader and limits).
+- **Current milestone:** M4 (streaming reader and limits) — done, pending push + CI.
+- **Last done:** M4 — streaming `TarStreamReader` (chunked `TarSource`, `next()` header + `readContentPiece` pieces, `inputBytesUsed`), four limits, parity, 1 GB memory, seeded fuzz.
+- **Next step:** push, confirm CI green, then M5 (writer).
 - **Blocked on:** nothing.
 
-## M3 progress (done)
+## M4 progress (done)
 
-- `Sources/Tar/TarSparse.swift`: `SparseEntry`, `parseOldGNUSparseMap` (97-byte array + continuation blocks), `parseSparseArray`, `validateSparseEntries`, `invertSparseEntries`, pax 0.1/1.0 map parsers, `expandSparseContent` (clamped, Go-parity bounds).
-- `Sources/Tar/TarReaderSparse.swift`: `buildContent` dispatch for `S` and pax sparse; `Sources/Tar/TarReaderContent.swift`: `readContent`, `readSpecialFile`, `parsePAX` (split out of `TarReader.swift`, all files < 400 lines).
-- `Sources/Tar/Tar.swift`: `TarContent` (inline bytes or sparse description); a 60 GB entry is never materialized.
-- `Tests/TarTests/TarSparseTests.swift`: 8 tests — `parseSparseArray` (incl. non-zero `startIndex` regression), `validateSparseEntries`, `invertSparseEntries`, and an archive-level malformed-map test that throws `malformed("invalid sparse entries")`.
-- `docs/decisions/0004-sparse-files.md`.
+- `Sources/Tar/TarSource.swift`: `TarSource` protocol, `ChunkedSource`, `TarLimits` (four `Int64` limits, default `Int64.max`), `BufferedSource` (one chunk + unconsumed tail; `takeExactly` snapshot/restore so a short read consumes nothing).
+- `Sources/Tar/TarStreamReader.swift` (329): `next()` computes metadata only (never materializes content), `enforceLimits`, `readSpecialFile`; `TarStreamReaderContent.swift` (221): `readContentPiece(maxSize:)`, PAX 1.0 inline map parse; `TarStreamReaderSparse.swift` (61): streaming old-GNU sparse map; `TarStreamReaderPAX.swift` (84): `parsePAX` with the PAX record size limit.
+- `docs/decisions/0005-streaming-and-limits.md`: one shared block-walker, `TarSource`, buffered reader never holds a whole entry, `inputBytesUsed` counts every byte, `TarLimits` = four `Int64` limits, fix the latent zero-block crash.
+- `Tests/TarTests/TarStreamReaderTests.swift` (396): parity (every fixture + Go archive, chunk sizes 1…64), four limits tests (each stops a hostile archive with its exact `malformed` message), 1 GB memory test (peak under 16 MiB via a lazily-generated `PeakTrackingSource` + shared `PeakBox`).
+- `Tests/TarTests/TarFuzzTests.swift`: seeded xorshift64 fuzz; mutates the fixtures + Go archives; reads each with both readers; every input reads or throws `TarError`, never a crash or a hang. 5,000 iterations by default (`TAR_FUZZ_ITERATIONS` env for the 100,000 full mode).
 
-## Conformance (M3, all green)
+## M4 conformance (all green)
 
-- `testGoConformance`: 63 entries compared, 1 truncation skipped, 0 sparse skipped.
-- `testFixtureConformance`: 79 entries compared.
-- `testBadArchives`: 8 checked, each throws its recorded `malformed` message.
-- `expected-failures.txt`: header only (no sparse lines).
-- Full suite: 50 tests, 0 failures.
+- Parity: streaming == one-shot for every fixture and Go archive at every chunk size 1…64.
+- Memory: 1 GB archive streamed, peak bytes held under 16 MiB (54 s).
+- Limits: `maxPAXRecordSize`, `maxNameLength`, `maxEntryCount`, `maxTotalSize` each stop a hostile archive with its error.
+- Fuzz: 5,000 mutated archives (default), every input reads or errors, no crash or hang (5.7 s).
+- Full suite: 58 tests, 0 failures (141.9 s). `scripts/check.sh` OK.
 
 ## Needs the Maintainer
 
@@ -27,4 +27,5 @@
 
 ## Log
 
-- 2026-12-12: M3 sparse files + decision 0004 (pending push).
+- 2026-12-12: M4 streaming reader + limits + parity + 1 GB memory + seeded fuzz (pending push).
+- 2026-12-12: M3 sparse files + decision 0004.

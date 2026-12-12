@@ -82,8 +82,14 @@ public struct TarReader: Sendable {
             // Two blocks of zero bytes mark the end of the archive.
             if isZeroBlock(block) {
                 // A second zero block, or the end of input, ends the archive.
-                if offset >= data.count {
-                    return nil
+                // Fewer than 512 bytes remaining after the zero block is a
+                // truncated block: no bytes at all ends the archive cleanly,
+                // but a partial tail is an error, never a trap.
+                if offset + 512 > data.count {
+                    if offset == data.count {
+                        return nil
+                    }
+                    throw TarError.malformed("truncated header block")
                 }
                 let nextBlock = Array(data[offset..<offset + 512])
                 offset += 512
