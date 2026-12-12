@@ -73,6 +73,42 @@ final class TarExtractorTests: XCTestCase {
         }
     }
 
+    /// The committed fixture archives contain a FIFO and device files, which
+    /// the data filter refuses. TarExtractor must refuse them too, with
+    /// specialFile, before writing anything.
+    func testFixturesRefusedBecauseOfSpecials() throws {
+        var failures: [String] = []
+        for fmt in ["ustar", "gnu", "pax"] {
+            let url = repoRoot.appendingPathComponent("Tests/Fixtures/\(fmt).tar")
+            guard let arc = try? Data(contentsOf: url) else {
+                failures.append("\(fmt).tar: missing on disk")
+                continue
+            }
+            let entries = (try? TarReader().read([UInt8](arc))) ?? []
+            let dest = FileManager.default.temporaryDirectory
+                .appendingPathComponent("swift-tar-m6-\(fmt)-\(UUID().uuidString)")
+            defer { try? FileManager.default.removeItem(at: dest) }
+            do {
+                try TarExtractor().extract(entries, to: dest)
+                failures.append("\(fmt).tar: extracted, want specialFile")
+            } catch let e as TarExtractionError {
+                guard case .specialFile = e else {
+                    failures.append("\(fmt).tar: \(Self.errorName(e)), want specialFile")
+                    continue
+                }
+            } catch {
+                failures.append("\(fmt).tar: \(error), want specialFile")
+            }
+            // Nothing may have been written: the refusal happens in phase 1.
+            if FileManager.default.fileExists(atPath: dest.path) {
+                failures.append("\(fmt).tar: destination created despite refusal")
+            }
+        }
+        if !failures.isEmpty {
+            XCTFail("M6 fixture refusals:\n" + failures.joined(separator: "\n"))
+        }
+    }
+
     // MARK: - Helpers
 
     private static func errorName(_ e: TarExtractionError) -> String {
