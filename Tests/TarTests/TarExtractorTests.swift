@@ -155,6 +155,42 @@ final class TarExtractorTests: XCTestCase {
         }
     }
 
+    /// With allowSpecials, FIFOs and device files are extracted as empty
+    /// files instead of refused; the caller explicitly opted in.
+    func testAllowSpecialsExtractsThemAsFiles() throws {
+        let url = repoRoot.appendingPathComponent("Tests/Fixtures/unsafe/fifo.tar")
+        guard let arc = try? Data(contentsOf: url) else {
+            XCTFail("fifo.tar missing")
+            return
+        }
+        let entries = (try? TarReader().read([UInt8](arc))) ?? []
+        let dest = FileManager.default.temporaryDirectory
+            .appendingPathComponent("swift-tar-m6-specials-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dest) }
+        do {
+            try TarExtractor(options: TarExtractOptions(allowSpecials: true))
+                .extract(entries, to: dest)
+        } catch {
+            XCTFail("allowSpecials extraction threw: \(error)")
+            return
+        }
+        let pipe = dest.appendingPathComponent("pipe")
+        guard let attrs = try? FileManager.default.attributesOfItem(atPath: pipe.path) else {
+            XCTFail("pipe not extracted")
+            return
+        }
+        let type = attrs[.type] as? FileAttributeType
+        guard type == .typeRegular else {
+            XCTFail("pipe is \(String(describing: type)), want regular file")
+            return
+        }
+        let size = (attrs[.size] as? Int) ?? -1
+        guard size == 0 else {
+            XCTFail("pipe size \(size), want 0")
+            return
+        }
+    }
+
     // MARK: - Helpers
 
     private static func errorName(_ e: TarExtractionError) -> String {
