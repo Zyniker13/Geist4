@@ -18,11 +18,11 @@ python3 scripts/run-bounded.py "${TEST_TIMEOUT:-600}" swift test
 # absolute thresholds flaky).
 echo "== M7 benchmark =="
 swift build -c release
-# Locate the release products: Xcode's `swift build` symlinks .build/release,
-# plain SwiftPM uses .build/<triple>/release. Find the Tar library under a
-# Release dir (static .a or shared .so/.dylib).
-REL_DIR=$(dirname "$(find .build \( -name 'libTar.a' -o -name 'libTar.so' -o -name 'libTar.dylib' \) -path '*elease*' 2>/dev/null | head -1)")
-if [ -z "$REL_DIR" ] || [ "$REL_DIR" = "." ]; then
+# Locate the release products: `swift build --show-bin-path` prints the exact
+# products directory for the current configuration, which differs between
+# Xcode's swift build and plain SwiftPM.
+REL_DIR=$(swift build -c release --show-bin-path 2>/dev/null)
+if [ -z "$REL_DIR" ] || [ ! -d "$REL_DIR" ]; then
     echo "could not locate the release Tar library" >&2
     exit 1
 fi
