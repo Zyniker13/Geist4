@@ -286,4 +286,5 @@ public struct TarHeader: Sendable, Equatable {
         }
         return parseOctal(b)
     }
+
 }
