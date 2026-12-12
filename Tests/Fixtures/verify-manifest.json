@@ -1,0 +1,229 @@
+{
+  "archives" : {
+    "gnu" : {
+      "entries" : [
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "file-512",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "non-ascii-é中文",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "gid" : 1000,
+          "kind" : "symlink",
+          "linkname" : "file-512",
+          "mode" : 511,
+          "mtime" : 1700000000,
+          "name" : "link-short",
+          "size" : 0,
+          "uid" : 1000
+        },
+        {
+          "gid" : 1000,
+          "kind" : "dir",
+          "mode" : 493,
+          "mtime" : 1700000000,
+          "name" : "a-directory",
+          "size" : 0,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "big-uid",
+          "size" : 512,
+          "uid" : 1099511627776
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "mtime-fraction",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : -5,
+          "name" : "mtime-negative",
+          "size" : 512,
+          "uid" : 1000
+        }
+      ],
+      "sha256" : "e6918f364a8a9f7474bbddccb5e7fe746acef6a32c97e4f88265ebc32278be9b"
+    },
+    "pax" : {
+      "entries" : [
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "file-512",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "non-ascii-é中文",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "gid" : 1000,
+          "kind" : "symlink",
+          "linkname" : "file-512",
+          "mode" : 511,
+          "mtime" : 1700000000,
+          "name" : "link-short",
+          "size" : 0,
+          "uid" : 1000
+        },
+        {
+          "gid" : 1000,
+          "kind" : "dir",
+          "mode" : 493,
+          "mtime" : 1700000000,
+          "name" : "a-directory",
+          "size" : 0,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "big-uid",
+          "size" : 512,
+          "uid" : 1099511627776
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "mtime_nan" : 500000000,
+          "name" : "mtime-fraction",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : -5,
+          "name" : "mtime-negative",
+          "size" : 512,
+          "uid" : 1000
+        }
+      ],
+      "sha256" : "a05cfafa277b81d2469b2a34e5ed52a887aef1ce5e07c8d30044fa273cf7eeba"
+    },
+    "ustar" : {
+      "entries" : [
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "file-512",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "non-ascii-é中文",
+          "size" : 512,
+          "uid" : 1000
+        },
+        {
+          "gid" : 1000,
+          "kind" : "symlink",
+          "linkname" : "file-512",
+          "mode" : 511,
+          "mtime" : 1700000000,
+          "name" : "link-short",
+          "size" : 0,
+          "uid" : 1000
+        },
+        {
+          "gid" : 1000,
+          "kind" : "dir",
+          "mode" : 493,
+          "mtime" : 1700000000,
+          "name" : "a-directory",
+          "size" : 0,
+          "uid" : 1000
+        },
+        {
+          "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+          "gid" : 1000,
+          "kind" : "file",
+          "mode" : 420,
+          "mtime" : 1700000000,
+          "name" : "mtime-fraction",
+          "size" : 512,
+          "uid" : 1000
+        }
+      ],
+      "sha256" : "372d0e03f4e9ccf7d75f8310d8a834a8e2583ac054bbe058a1c98c3934f81ac7"
+    }
+  },
+  "content_sha256" : "d86e386278a71782a283f96aae4f4e7437471abef71136bd2811f98245488d89",
+  "description" : "Expected entries for the verify-sample archives, written by the M5 writer and read back by tarfile in scripts\/gen-fixtures.py --verify."
+}
