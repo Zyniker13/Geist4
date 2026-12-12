@@ -1,9 +1,15 @@
 # Status
 
-- **Current milestone:** M7 (performance) — done: benchmark, PERF.md, quick mode in check.sh.
-- **Last done:** M7 — `scripts/gen-perf-sample.swift` (200 MB mixed archive, one-shot + streaming read/write), `scripts/perf-tarfile.py` (Python comparison), `docs/PERF.md` (release numbers), quick mode in `scripts/check.sh`.
-- **Next step:** M8 — documentation and v0.1.0.
+- **Current milestone:** M8 (documentation and 0.1.0) — README, CHANGELOG, and example tests done; tagging next.
+- **Last done:** M8 — README API guide (read, stream read, write, stream write, safe extraction, `.tar.gz`), `Tests/TarTests/ReadmeExamplesTests.swift` (7 tests, all README examples verified against the real API, including a tested `.tar.gz` round-trip via the Compression framework on macOS), `CHANGELOG.md`.
+- **Next step:** tag `v0.1.0` on a green-CI commit, then list "Move to BITS-Freeware" under Needs the Maintainer.
 - **Blocked on:** nothing.
+
+## M8 progress
+
+- `README.md`: full API guide — installation, reading (one-shot and streaming), writing (one-shot and streaming), safe extraction with the refusal taxonomy, `.tar.gz` via the system Compression framework, and a performance pointer to `docs/PERF.md`.
+- `Tests/TarTests/ReadmeExamplesTests.swift` (7 tests): every README example runs against the real API. The `.tar.gz` example is a real DEFLATE round-trip (`compression_encode_buffer`/`compression_decode_buffer` with `COMPRESSION_ZLIB`), guarded by `#if canImport(Compression)` so it runs on macOS and is skipped on Linux (the library has no compression by design; the README points Linux users at a DEFLATE library).
+- `CHANGELOG.md`: Keep-a-Changelog format; the 0.1.0 entry lists the reader, streaming reader, writer, streaming writer, safe extractor, sparse files, conformance, and docs.
 
 ## M7 progress
 
@@ -47,6 +53,7 @@
 
 ## Log
 
+- 2026-12-12: M8: README API guide + 7 example tests (incl. tested .tar.gz round-trip) + CHANGELOG.
 - 2026-12-12: M7 performance: benchmark script, Python comparison, docs/PERF.md, quick mode in check.sh.
 - 2026-12-12: M6 complete: fixture-tree oracle (62 entries), Linux stat fix, 74 tests.
 - 2026-12-12: M6 fixture-tree oracle test (62 entries), long-name skip; pushed `0c20df1`.
