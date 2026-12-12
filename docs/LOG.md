@@ -2,6 +2,8 @@
 
 Older log lines moved out of `STATUS.md` (kept there under 60 lines). Newest first.
 
+- 2026-12-12: M4 streaming reader + limits + parity + 1 GB memory + seeded fuzz (`0b320f9`).
+- 2026-12-12: M3 sparse files + decision 0004 (`9dbb2aa`).
 - 2026-12-11: M2 reader + conformance + bad archives + decision 0003.
 - 2026-12-11: M1 header decoder + decision 0002 (`1f92943`).
 - 2026-12-11: M1 header unit tests, 35/35 (`40ebc5e`).
