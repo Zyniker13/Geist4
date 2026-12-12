@@ -9,7 +9,7 @@
 
 - `Sources/Tar/TarExtractor.swift` (289): `TarExtractionError` enum (outsideDestination, absolutePath, absoluteLink, linkOutside, specialFile), `TarExtractOptions` (modeMask default 0o755, allowSpecials), `TarExtractor.extract(_:to:)`. Phase 1 validates every entry (strip leading `/`, fold `..`, containment, link-target rules, mode mask with tarfile's data-filter adjustment); phase 2 writes. Directories are created first but their mode and mtime are set after all children (creating a child resets the dir mtime — tarfile defers dir attrs for the same reason). Symlink targets are stored literally (symlink(2), not URL-resolved). Hard links use link(2) against the destination.
 - `scripts/gen-unsafe-fixtures.py`: writes `Tests/Fixtures/unsafe/*.tar` + `unsafe-archives.json`; each case is run through a real `extractall(filter="data")` (umask pinned 0o022) to record the refusal or the tree manifest.
-- `Tests/TarTests/TarExtractorTests.swift`: replays all 10 cases; refusals checked against the recorded error name, `safe-basic` tree compared (kind, mode, linkname, content, mtime via stat(2) — FileManager caches dir attrs on macOS).
+- `Tests/TarTests/TarExtractorTests.swift` (251): replays all 10 unsafe cases; compares each committed fixture's tree (specials skipped) against the tarfile oracle recorded in `unsafe-archives.json` (62 entries); checks the fixtures are refused for specials with nothing written. Long names (>255 bytes/component) are skipped, matching tarfile, which cannot write them either.
 - `docs/decisions/0006-safe-extraction.md`: the two-phase design, mode/mtime rules, and why dirs/symlinks get fixed 0o755.
 
 ## M5 progress
@@ -40,6 +40,7 @@
 
 ## Log
 
+- 2026-12-12: M6 fixture-tree oracle test (62 entries), long-name skip; pushed `0c20df1`.
 - 2026-12-12: M6 safe extraction: `TarExtractor` + error enum, `gen-unsafe-fixtures.py`, 10 case archives, tree test; pushed `ce57ebe`.
 - 2026-12-12: M5 streaming writer (`TarStreamWriter`) + 9 tests; M5 done (71 tests).
 - 2026-12-12: M5 verify-sample: shared entry set, generator, committed samples + manifest, `--verify`, sync test (62 tests).
