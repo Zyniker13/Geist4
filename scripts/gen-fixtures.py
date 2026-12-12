@@ -248,15 +248,115 @@ def main() -> int:
     return 0
 
 
+def _expected_mtime(exp: dict) -> float:
+    """The mtime tarfile should read back, as a float.
+
+    ustar and gnu store the mtime in an unsigned octal field, so they
+    truncate the fraction; pax carries it in a pax record, so the fraction
+    survives. The manifest records the intended value as an integer second
+    plus an optional nanosecond field; tarfile reads a fractional mtime back
+    as a float, so combine them here for the comparison.
+    """
+    mtime = float(exp["mtime"])
+    if "mtime_nan" in exp:
+        mtime += exp["mtime_nan"] / 1e9
+    return mtime
+
+
+def _member_kind(m) -> str:
+    """The tarfile member type as a plain string, matching the manifest."""
+    if m.isreg():
+        return "file"
+    if m.issym():
+        return "symlink"
+    if m.islnk():
+        return "hardlink"
+    if m.isdir():
+        return "dir"
+    if m.isfifo():
+        return "fifo"
+    if m.ischr():
+        return "char"
+    if m.isblk():
+        return "block"
+    return "unknown"
+
+
+def _check_entry(tf, m, exp: dict, idx: int, fmt: str) -> list:
+    """Compare one tarfile member against one manifest entry; return errors."""
+    errors = []
+    name = exp["name"]
+
+    checks = [
+        ("name", m.name, exp["name"]),
+        ("kind", _member_kind(m), exp["kind"]),
+        ("mode", m.mode, exp["mode"]),
+        ("uid", m.uid, exp["uid"]),
+        ("gid", m.gid, exp["gid"]),
+        ("size", m.size, exp["size"]),
+    ]
+    for field, g, e in checks:
+        if g != e:
+            errors.append(f"{fmt}[{idx}] {name}: {field}={g!r} != {e!r}")
+
+    # mtime: compare as a float (tarfile reads fractional pax mtimes back as
+    # floats); a tiny tolerance absorbs any float round-trip.
+    if abs(float(m.mtime) - _expected_mtime(exp)) > 1e-6:
+        errors.append(f"{fmt}[{idx}] {name}: mtime={m.mtime!r} != {_expected_mtime(exp)!r}")
+
+    if "linkname" in exp:
+        if m.linkname != exp["linkname"]:
+            errors.append(f"{fmt}[{idx}] {name}: linkname={m.linkname!r} != {exp['linkname']!r}")
+
+    if "content_sha256" in exp:
+        f = tf.extractfile(m)
+        if f is None:
+            errors.append(f"{fmt}[{idx}] {name}: no content to read")
+        else:
+            digest = hashlib.sha256(f.read()).hexdigest()
+            if digest != exp["content_sha256"]:
+                errors.append(f"{fmt}[{idx}] {name}: content sha256 {digest} != {exp['content_sha256']}")
+
+    return errors
+
+
 def verify() -> int:
-    """Have tarfile read the committed sample of this library's output (M5)."""
-    sample = os.path.join(FIXTURES, "verify-sample.tar")
-    if not os.path.exists(sample):
-        print("no verify-sample.tar yet (written by the M5 writer tests)")
+    """Have tarfile read the committed sample of this library's output (M5).
+
+    The samples are written by the M5 writer (see scripts/gen-verify-sample.swift)
+    in each format; verify-manifest.json records the expected entries. This
+    reads each sample back with tarfile and checks every entry against the
+    manifest, so a writer regression that tarfile would read back wrong is a
+    failure here.
+    """
+    manifest_path = os.path.join(FIXTURES, "verify-manifest.json")
+    if not os.path.exists(manifest_path):
+        print("no verify-manifest.json yet (written by scripts/gen-verify-sample.swift)")
         return 0
-    with tarfile.open(sample, "r") as tf:
-        for m in tf.getmembers():
-            print(f"{m.name}  type={m.type}  size={m.size}")
+    with open(manifest_path) as fh:
+        manifest = json.load(fh)
+    total = 0
+    errors = []
+    for fmt in ("ustar", "gnu", "pax"):
+        spec = manifest["archives"][fmt]
+        sample = os.path.join(FIXTURES, f"verify-sample-{fmt}.tar")
+        if not os.path.exists(sample):
+            errors.append(f"{fmt}: missing {os.path.basename(sample)}")
+            continue
+        with tarfile.open(sample, "r") as tf:
+            members = tf.getmembers()
+            if len(members) != len(spec["entries"]):
+                errors.append(f"{fmt}: {len(members)} members != {len(spec['entries'])} expected")
+            for idx, (m, exp) in enumerate(zip(members, spec["entries"])):
+                total += 1
+                errors.extend(_check_entry(tf, m, exp, idx, fmt))
+        print(f"{fmt}: {len(spec['entries'])} entries checked")
+    if errors:
+        for e in errors:
+            print("  FAIL", e)
+        print(f"verify: {len(errors)} failures across {total} entries")
+        return 1
+    print(f"verify: OK ({total} entries across ustar, gnu, pax)")
     return 0
 
 
