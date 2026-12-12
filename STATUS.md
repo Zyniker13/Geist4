@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M4 (streaming reader and limits) — done, pending push + CI.
-- **Last done:** M4 — streaming `TarStreamReader` (chunked `TarSource`, `next()` header + `readContentPiece` pieces, `inputBytesUsed`), four limits, parity, 1 GB memory, seeded fuzz.
-- **Next step:** push, confirm CI green, then M5 (writer).
+- **Current milestone:** M5 (writer) — starting.
+- **Last done:** M4 — streaming `TarStreamReader` (chunked `TarSource`, `next()` header + `readContentPiece` pieces, `inputBytesUsed`), four limits, parity, 1 GB memory, seeded fuzz. Pushed `0b320f9`, CI green (macOS 8m21s, ubuntu 2m7s).
+- **Next step:** M5 (writer) — read `ROADMAP.md` M5 "Done when", then build.
 - **Blocked on:** nothing.
 
 ## M4 progress (done)
@@ -27,5 +27,5 @@
 
 ## Log
 
-- 2026-12-12: M4 streaming reader + limits + parity + 1 GB memory + seeded fuzz (pending push).
+- 2026-12-12: M4 streaming reader + limits + parity + 1 GB memory + seeded fuzz; pushed `0b320f9`, CI green.
 - 2026-12-12: M3 sparse files + decision 0004.
