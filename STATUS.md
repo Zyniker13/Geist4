@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M6 (safe extraction) — in progress: extractor written, fixtures generated, tests green.
-- **Last done:** `TarExtractor` (two-phase validate-then-write, mirrors `tarfile.extractall(filter="data")`), `unsafe-archives.json` + 10 case archives via `scripts/gen-unsafe-fixtures.py`, `TarExtractorTests` (10 cases).
-- **Next step:** finish M6 — full `scripts/check.sh`, then M7 (performance benchmark).
+- **Current milestone:** M6 (safe extraction) — done: extractor, fixtures, tree oracle test, all green.
+- **Last done:** M6 complete — `TarExtractor`, `unsafe-archives.json` + 10 case archives, fixture-tree oracle test (62 entries), Linux stat fix; 74 tests, 0 failures.
+- **Next step:** M7 — performance benchmark.
 - **Blocked on:** nothing.
 
 ## M6 progress
@@ -40,6 +40,7 @@
 
 ## Log
 
+- 2026-12-12: M6 complete: fixture-tree oracle (62 entries), Linux stat fix, 74 tests.
 - 2026-12-12: M6 fixture-tree oracle test (62 entries), long-name skip; pushed `0c20df1`.
 - 2026-12-12: M6 safe extraction: `TarExtractor` + error enum, `gen-unsafe-fixtures.py`, 10 case archives, tree test; pushed `ce57ebe`.
 - 2026-12-12: M5 streaming writer (`TarStreamWriter`) + 9 tests; M5 done (71 tests).
