@@ -1,5 +1,4 @@
 import Foundation
-import Tar
 
 // M7 benchmark: read and write a generated 200 MB archive of mixed entries,
 // one-shot and streaming, in release mode. Prints throughput in MB/s.

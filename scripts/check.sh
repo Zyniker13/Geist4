@@ -17,16 +17,9 @@ python3 scripts/run-bounded.py "${TEST_TIMEOUT:-600}" swift test
 # throughput; it does not gate on an absolute speed (shared runners make
 # absolute thresholds flaky).
 echo "== M7 benchmark =="
-swift build -c release
-# Locate the release products: `swift build --show-bin-path` prints the exact
-# products directory for the current configuration, which differs between
-# Xcode's swift build and plain SwiftPM.
-REL_DIR=$(swift build -c release --show-bin-path 2>/dev/null)
-if [ -z "$REL_DIR" ] || [ ! -d "$REL_DIR" ]; then
-    echo "could not locate the release Tar library" >&2
-    exit 1
-fi
-echo "release products: $REL_DIR"
+# Compile the benchmark directly against the Tar sources, so it does not
+# depend on where SwiftPM places the release module (the layout differs
+# between Xcode's swift build and plain SwiftPM on CI).
 PERF_DIR="${TMPDIR:-/tmp}"
 if [ "${PERF_FULL:-0}" = "1" ]; then
     PERF_TARGET_BYTES=200000000
@@ -34,8 +27,14 @@ else
     PERF_TARGET_BYTES=20000000
 fi
 mkdir -p "$PERF_DIR"
-swiftc -O -I "$REL_DIR" -L "$REL_DIR" -lTar \
-    scripts/gen-perf-sample.swift -o "$PERF_DIR/gen-perf-sample"
+# Top-level statements are only allowed in a file named main.swift (or a
+# single-file compile), so stage the benchmark as main.swift alongside the
+# Tar sources for a multi-file release compile.
+cp scripts/gen-perf-sample.swift "$PERF_DIR/main.swift"
+swiftc -O \
+    Sources/Tar/*.swift \
+    "$PERF_DIR/main.swift" \
+    -o "$PERF_DIR/gen-perf-sample"
 PERF_TARGET_BYTES="$PERF_TARGET_BYTES" PERF_CLEANUP=1 \
     "$PERF_DIR/gen-perf-sample" "$PERF_DIR"
 
