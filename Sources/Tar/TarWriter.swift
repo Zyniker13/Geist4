@@ -38,6 +38,17 @@ public struct TarWriter: Sendable {
     /// Encode a single entry (extension headers, main header, content, padding).
     private func encodeEntry(_ entry: TarEntry) throws -> [UInt8] {
         var out = [UInt8]()
+        try appendEntryHeader(entry, into: &out)
+        appendContent(entry, into: &out)
+        return out
+    }
+
+    /// Write the extension headers and main header for an entry (no content).
+    ///
+    /// Internal so `TarStreamWriter` reuses the exact same header bytes as the
+    /// one-shot writer, guaranteeing the two produce identical output for the
+    /// same entries.
+    internal func appendEntryHeader(_ entry: TarEntry, into out: inout [UInt8]) throws {
         let nameBytes = Array(entry.name.utf8)
         let linkBytes = Array(entry.linkName.utf8)
 
@@ -50,7 +61,6 @@ public struct TarWriter: Sendable {
             // .ustar (and the bare .v7/.unknown that fall through here).
             try appendUstarEntry(entry, nameBytes: nameBytes, linkBytes: linkBytes, into: &out)
         }
-        return out
     }
 
     // MARK: - ustar
@@ -94,7 +104,6 @@ public struct TarWriter: Sendable {
             format: .ustar
         )
         out.append(contentsOf: try header.encode(format: .ustar))
-        appendContent(entry, into: &out)
     }
 
     // MARK: - pax
@@ -155,7 +164,6 @@ public struct TarWriter: Sendable {
         if records.contains(where: { $0.0 == "size" }) { header.size = 0 }
         if records.contains(where: { $0.0 == "mtime" }) { header.modTime = 0 }
         out.append(contentsOf: try header.encode(format: .pax))
-        appendContent(entry, into: &out)
     }
 
     // MARK: - gnu
@@ -193,7 +201,6 @@ public struct TarWriter: Sendable {
             format: .gnu
         )
         out.append(contentsOf: try header.encode(format: .gnu))
-        appendContent(entry, into: &out)
     }
 
     // MARK: - Extension headers
