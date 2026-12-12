@@ -40,6 +40,7 @@
 
 ## Log
 
+- 2026-12-12: M6 safe extraction: `TarExtractor` + error enum, `gen-unsafe-fixtures.py`, 10 case archives, tree test; pushed `ce57ebe`.
 - 2026-12-12: M5 streaming writer (`TarStreamWriter`) + 9 tests; M5 done (71 tests).
 - 2026-12-12: M5 verify-sample: shared entry set, generator, committed samples + manifest, `--verify`, sync test (62 tests).
 - 2026-12-12: M5 writer round-trip tests (fixture + 1,000 seeded sets per format); ustar non-ASCII + fractional-mtime fix.
