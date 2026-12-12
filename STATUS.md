@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M8 (documentation and 0.1.0) — done: README, CHANGELOG, example tests, and the `v0.1.0` tag.
+- **Current milestone:** M9 (close the gaps, 0.1.1). M0 to M8 are done and `v0.1.0` is tagged, but a review found the malformed-archive list, the 1 GB memory test, and the 100,000 fuzz run don't meet their gates; see ROADMAP M9.
 - **Last done:** M8 — README API guide, `ReadmeExamplesTests.swift` (7 tests), `CHANGELOG.md`, tag `v0.1.0` on `7221932` (CI green on both platforms).
-- **Next step:** swift-tar is complete; the only remaining item is moving the repository to BITS-Freeware (Needs the Maintainer).
+- **Next step:** M9 step 1: the hand-written malformed archives in `bad-archives.json`.
 - **Blocked on:** nothing.
 
 ## M8 progress
@@ -27,10 +27,11 @@
 
 ## Needs the Maintainer
 
-- Move the repository to BITS-Freeware (the project is done and tagged `v0.1.0`).
+- Nothing yet. The move to BITS-Freeware waits for M9.
 
 ## Log
 
+- 2026-12-12: review of 0.1.0: bad-archives list, 1 GB memory test, and 100,000 fuzz run fall short of their gates; M9 added.
 - 2026-12-12: M8 done: tagged `v0.1.0` on `7221932` (CI green both platforms); swift-tar complete.
 - 2026-12-12: M8: README API guide + 7 example tests (incl. tested .tar.gz round-trip) + CHANGELOG.
 - 2026-12-12: M7 performance: benchmark script, Python comparison, docs/PERF.md, quick mode in check.sh.
