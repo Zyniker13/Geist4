@@ -1,9 +1,16 @@
 # Status
 
-- **Current milestone:** M5 (writer) — done: one-shot writer, round-trip tests, verify-sample, and streaming writer.
-- **Last done:** M5 streaming writer (`Sources/Tar/TarStreamWriter.swift`): `beginEntry`/`writeContentPiece`/`endEntry`/`finish`, byte-identical to the one-shot writer at every piece size; 9 tests.
-- **Next step:** M6 — safe extraction.
+- **Current milestone:** M6 (safe extraction) — in progress: extractor written, fixtures generated, tests green.
+- **Last done:** `TarExtractor` (two-phase validate-then-write, mirrors `tarfile.extractall(filter="data")`), `unsafe-archives.json` + 10 case archives via `scripts/gen-unsafe-fixtures.py`, `TarExtractorTests` (10 cases).
+- **Next step:** finish M6 — full `scripts/check.sh`, then M7 (performance benchmark).
 - **Blocked on:** nothing.
+
+## M6 progress
+
+- `Sources/Tar/TarExtractor.swift` (289): `TarExtractionError` enum (outsideDestination, absolutePath, absoluteLink, linkOutside, specialFile), `TarExtractOptions` (modeMask default 0o755, allowSpecials), `TarExtractor.extract(_:to:)`. Phase 1 validates every entry (strip leading `/`, fold `..`, containment, link-target rules, mode mask with tarfile's data-filter adjustment); phase 2 writes. Directories are created first but their mode and mtime are set after all children (creating a child resets the dir mtime — tarfile defers dir attrs for the same reason). Symlink targets are stored literally (symlink(2), not URL-resolved). Hard links use link(2) against the destination.
+- `scripts/gen-unsafe-fixtures.py`: writes `Tests/Fixtures/unsafe/*.tar` + `unsafe-archives.json`; each case is run through a real `extractall(filter="data")` (umask pinned 0o022) to record the refusal or the tree manifest.
+- `Tests/TarTests/TarExtractorTests.swift`: replays all 10 cases; refusals checked against the recorded error name, `safe-basic` tree compared (kind, mode, linkname, content, mtime via stat(2) — FileManager caches dir attrs on macOS).
+- `docs/decisions/0006-safe-extraction.md`: the two-phase design, mode/mtime rules, and why dirs/symlinks get fixed 0o755.
 
 ## M5 progress
 
