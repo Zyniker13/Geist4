@@ -18,6 +18,15 @@ python3 scripts/run-bounded.py "${TEST_TIMEOUT:-600}" swift test
 # absolute thresholds flaky).
 echo "== M7 benchmark =="
 swift build -c release
+# Locate the release products: Xcode's `swift build` symlinks .build/release,
+# plain SwiftPM uses .build/<triple>/release. Find the Tar library under a
+# Release dir (static .a or shared .so/.dylib).
+REL_DIR=$(dirname "$(find .build \( -name 'libTar.a' -o -name 'libTar.so' -o -name 'libTar.dylib' \) -path '*elease*' 2>/dev/null | head -1)")
+if [ -z "$REL_DIR" ] || [ "$REL_DIR" = "." ]; then
+    echo "could not locate the release Tar library" >&2
+    exit 1
+fi
+echo "release products: $REL_DIR"
 PERF_DIR="${TMPDIR:-/tmp}"
 if [ "${PERF_FULL:-0}" = "1" ]; then
     PERF_TARGET_BYTES=200000000
@@ -25,7 +34,7 @@ else
     PERF_TARGET_BYTES=20000000
 fi
 mkdir -p "$PERF_DIR"
-swiftc -O -I .build/release -L .build/release -lTar \
+swiftc -O -I "$REL_DIR" -L "$REL_DIR" -lTar \
     scripts/gen-perf-sample.swift -o "$PERF_DIR/gen-perf-sample"
 PERF_TARGET_BYTES="$PERF_TARGET_BYTES" PERF_CLEANUP=1 \
     "$PERF_DIR/gen-perf-sample" "$PERF_DIR"
