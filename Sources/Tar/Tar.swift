@@ -10,6 +10,66 @@ public struct TarArchive: Sendable {
     }
 }
 
+/// The content of a tar entry.
+///
+/// For non-sparse entries and small sparse entries, the full logical content
+/// is held inline. For large sparse entries (whose logical size is too large
+/// to materialize), the content is described by its logical size, data
+/// regions, and physical data fragments.
+public struct TarContent: Sendable {
+    /// The full logical content, for inline entries.
+    public var inline: [UInt8]?
+    /// The logical size, for sparse entries.
+    public var logicalSize: Int64?
+    /// The data regions (non-zero fragments), for sparse entries.
+    public var dataRegions: [SparseEntry]?
+    /// The physical data fragments, for sparse entries.
+    public var physicalData: [UInt8]?
+
+    /// Create an inline content from a byte slice.
+    public init(inline: [UInt8]) {
+        self.inline = inline
+    }
+
+    /// Create a sparse content description.
+    public init(sparse: (logicalSize: Int64, dataRegions: [SparseEntry], physicalData: [UInt8])) {
+        self.logicalSize = sparse.logicalSize
+        self.dataRegions = sparse.dataRegions
+        self.physicalData = sparse.physicalData
+    }
+
+    /// The logical size in bytes.
+    public var size: Int64 {
+        if let inline {
+            return Int64(inline.count)
+        }
+        return logicalSize ?? 0
+    }
+
+    /// Whether this content is a sparse description.
+    public var isSparse: Bool {
+        logicalSize != nil
+    }
+
+    /// Materialize the full logical content.
+    ///
+    /// - Precondition: the logical size is small enough to fit in memory.
+    /// - Returns: the full logical content with holes expanded to zero bytes.
+    public func materialize() -> [UInt8] {
+        if let inline {
+            return inline
+        }
+        guard let logicalSize, let dataRegions, let physicalData else {
+            return []
+        }
+        return expandSparseContent(
+            physicalData: physicalData,
+            holes: invertSparseEntries(dataRegions, size: logicalSize),
+            logicalSize: logicalSize
+        )
+    }
+}
+
 /// A single entry (file, directory, link, or device) in a tar archive.
 ///
 /// The reader (M2) populates every field from the archive header and PAX
@@ -48,7 +108,7 @@ public struct TarEntry: Sendable {
     /// present.
     public var paxRecords: [String: String]?
     /// The file content, or empty for header-only types.
-    public var content: [UInt8]
+    public var content: TarContent
 
     public init(
         name: String,
@@ -64,7 +124,7 @@ public struct TarEntry: Sendable {
         devMinor: Int64? = nil,
         format: TarFormat = .unknown,
         paxRecords: [String: String]? = nil,
-        content: [UInt8] = []
+        content: TarContent = TarContent(inline: [])
     ) {
         self.name = name
         self.linkName = linkName
