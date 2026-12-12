@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M5 (writer) — one-shot writer, round-trip tests, and verify-sample all done; streaming writer next.
-- **Last done:** M5 verify-sample: shared entry set (`Sources/Tar/VerifySample.swift`), generator (`scripts/gen-verify-sample.swift`), committed per-format samples + manifest, `gen-fixtures.py --verify` (21 entries), and a sync test guarding the samples.
-- **Next step:** M5 — streaming writer that takes content in pieces.
+- **Current milestone:** M5 (writer) — done: one-shot writer, round-trip tests, verify-sample, and streaming writer.
+- **Last done:** M5 streaming writer (`Sources/Tar/TarStreamWriter.swift`): `beginEntry`/`writeContentPiece`/`endEntry`/`finish`, byte-identical to the one-shot writer at every piece size; 9 tests.
+- **Next step:** M6 — safe extraction.
 - **Blocked on:** nothing.
 
 ## M5 progress
@@ -15,7 +15,9 @@
 - `scripts/gen-verify-sample.swift`: writes `verify-sample-{ustar,gnu,pax}.tar` + `verify-manifest.json` from the shared set. Committed samples: ustar 5, gnu 8, pax 8 entries.
 - `scripts/gen-fixtures.py --verify`: reads the committed samples back with Python `tarfile` and checks every entry against the manifest (21 entries, OK).
 - `Tests/TarTests/TarVerifySampleTests.swift` (2): regenerates the archive bytes and manifest from the library and fails if the committed files drift.
-- Full suite: 62 tests, 0 failures. `scripts/check.sh` OK.
+- `Sources/Tar/TarStreamWriter.swift` (129): `TarStreamWriter(format:)` with `beginEntry`/`writeContentPiece`/`endEntry`/`finish` (+ `writeEntry` convenience). Reuses `TarWriter.appendEntryHeader` for byte-identical headers; content is fed in pieces and padded to a 512-byte boundary in `endEntry`. Misuse (size mismatch, wrong order) is an error, never corruption.
+- `Tests/TarTests/TarStreamWriterTests.swift` (9): parity with the one-shot writer at piece sizes 1/3/511/512/513/1024, `writeEntry` parity, reader round-trip, and five misuse-error cases.
+- Full suite: 71 tests, 0 failures. `scripts/check.sh` OK.
 
 ## M4 conformance (all green)
 
@@ -31,6 +33,7 @@
 
 ## Log
 
+- 2026-12-12: M5 streaming writer (`TarStreamWriter`) + 9 tests; M5 done (71 tests).
 - 2026-12-12: M5 verify-sample: shared entry set, generator, committed samples + manifest, `--verify`, sync test (62 tests).
 - 2026-12-12: M5 writer round-trip tests (fixture + 1,000 seeded sets per format); ustar non-ASCII + fractional-mtime fix.
 - 2026-12-12: M5 one-shot writer (ustar/pax/gnu) + encode split + base-256 fix; pushed `65b44cf`.
