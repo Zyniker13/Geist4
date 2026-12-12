@@ -3,6 +3,11 @@ import Foundation
 // M7 benchmark: read and write a generated 200 MB archive of mixed entries,
 // one-shot and streaming, in release mode. Prints throughput in MB/s.
 //
+// Compiled by scripts/check.sh together with the Tar sources (top-level
+// statements need a main.swift), staged as main.swift:
+//   cp scripts/gen-perf-sample.swift "$TMPDIR/main.swift"
+//   swiftc -O Sources/Tar/*.swift "$TMPDIR/main.swift" -o "$TMPDIR/gen-perf-sample"
+//
 // Usage: gen-perf-sample [output-dir]
 //   Builds the 200 MB mixed archive, then benchmarks:
 //     write one-shot (TarWriter.encode)
