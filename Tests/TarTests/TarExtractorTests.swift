@@ -241,8 +241,10 @@ final class TarExtractorTests: XCTestCase {
         }
         #if canImport(Darwin)
         return Int(st.st_mtimespec.tv_sec)
+        #elseif canImport(Glibc)
+        return Int(st.st_mtim.tv_sec)
         #else
-        return Int(st.st_mtime)
+        return nil
         #endif
         #else
         return nil
