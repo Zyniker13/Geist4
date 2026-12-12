@@ -1,9 +1,16 @@
 # Status
 
-- **Current milestone:** M6 (safe extraction) — done: extractor, fixtures, tree oracle test, all green.
-- **Last done:** M6 complete — `TarExtractor`, `unsafe-archives.json` + 10 case archives, fixture-tree oracle test (62 entries), Linux stat fix; 74 tests, 0 failures.
-- **Next step:** M7 — performance benchmark.
+- **Current milestone:** M7 (performance) — done: benchmark, PERF.md, quick mode in check.sh.
+- **Last done:** M7 — `scripts/gen-perf-sample.swift` (200 MB mixed archive, one-shot + streaming read/write), `scripts/perf-tarfile.py` (Python comparison), `docs/PERF.md` (release numbers), quick mode in `scripts/check.sh`.
+- **Next step:** M8 — documentation and v0.1.0.
 - **Blocked on:** nothing.
+
+## M7 progress
+
+- `scripts/gen-perf-sample.swift`: builds a 200 MB mixed archive (24,276 entries, file sizes 0/1/511/512/513/4096/65536, dirs and symlinks interleaved), benchmarks write one-shot, write streaming, read one-shot, read streaming (memory), and read streaming from disk (`DiskSource`, real I/O). Size configurable via `PERF_TARGET_BYTES`; scratch dir via `PERF_SCRATCH` (default the external drive).
+- `scripts/perf-tarfile.py`: reads/writes the same archive with Python `tarfile` for the comparison.
+- `docs/PERF.md`: release-mode numbers. Swift read ~3,500–3,950 MB/s vs Python ~570–747 MB/s (~5–6x); write ~2,600–2,950 vs ~274–299 MB/s (~9x). Reading is well over `tarfile` speed, the M7 requirement.
+- `scripts/check.sh`: quick mode (20 MB archive) runs by default; `PERF_FULL=1` runs the full 200 MB. The quick run reports throughput and does not gate on absolute speed (shared runners make thresholds flaky).
 
 ## M6 progress
 
@@ -40,6 +47,7 @@
 
 ## Log
 
+- 2026-12-12: M7 performance: benchmark script, Python comparison, docs/PERF.md, quick mode in check.sh.
 - 2026-12-12: M6 complete: fixture-tree oracle (62 entries), Linux stat fix, 74 tests.
 - 2026-12-12: M6 fixture-tree oracle test (62 entries), long-name skip; pushed `0c20df1`.
 - 2026-12-12: M6 safe extraction: `TarExtractor` + error enum, `gen-unsafe-fixtures.py`, 10 case archives, tree test; pushed `ce57ebe`.
