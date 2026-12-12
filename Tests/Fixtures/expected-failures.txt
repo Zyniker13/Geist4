@@ -5,16 +5,8 @@
 # The harness FAILS if a listed archive starts passing, so this list
 # only ever shrinks.
 #
-# At M2 the reader handles ustar, v7, GNU (long names/links) and pax
-# (extended and global headers). The only archives that still fail are
-# the sparse ones (GNU 'S' and pax GNU.sparse.*), which are M3.
+# At M3 the reader handles ustar, v7, GNU (long names/links, sparse 'S')
+# and pax (extended and global headers, GNU.sparse.* 0.0/0.1/1.0).
+# No archives are expected to fail.
 #
-# 8 archives listed.
-go/gnu-incremental.tar	sparse (M3)
-go/gnu-nil-sparse-data.tar	sparse (M3)
-go/gnu-nil-sparse-hole.tar	sparse (M3)
-go/gnu-sparse-big.tar	sparse (M3)
-go/pax-nil-sparse-data.tar	sparse (M3)
-go/pax-nil-sparse-hole.tar	sparse (M3)
-go/pax-sparse-big.tar	sparse (M3)
-go/sparse-formats.tar	sparse (M3)
+# 0 archives listed.

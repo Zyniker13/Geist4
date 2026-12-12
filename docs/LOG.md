@@ -2,6 +2,10 @@
 
 Older log lines moved out of `STATUS.md` (kept there under 60 lines). Newest first.
 
+- 2026-12-11: M2 reader + conformance + bad archives + decision 0003.
+- 2026-12-11: M1 header decoder + decision 0002 (`1f92943`).
+- 2026-12-11: M1 header unit tests, 35/35 (`40ebc5e`).
+- 2026-12-11: M1 header conformance, checksum-scan walk (`d39d3d7`).
 - 2026-12-11: M0 harness + `expected-failures.txt` + starting pass counts (0/43) (`3747c0a`).
 - 2026-12-11: vendored Go conformance archives + generated `expected.json` + decision 0001 (`d7f4228`).
 - 2026-12-11: fixture generator + committed tar fixtures (`9b693ac`).
