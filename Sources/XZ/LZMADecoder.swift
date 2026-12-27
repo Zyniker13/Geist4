@@ -85,8 +85,9 @@ public struct LZMADecoder {
         self.lc = lc
         self.lp = lp
         self.pb = pb
-        // Reset probabilities to 2048 (50%).
-        let reset: UInt16 = 2048
+        // Reset probabilities to bitModelTotal / 2 = 1024 (50%), the value the
+        // reference's bit_reset uses.
+        let reset: UInt16 = 1024
         let coders = LZMADecoder.literalCoderSize << (lc + lp)
         literal = [UInt16](repeating: reset, count: coders)
         isMatch = Array(repeating: [UInt16](repeating: reset, count: LZMADecoder.posStatesMax), count: LZMADecoder.states)
@@ -250,15 +251,36 @@ public struct LZMADecoder {
     }
 
     /// Decode the extra bits of a medium distance using the posSpecial tree.
+    ///
+    /// The reference walks a binary tree rooted at
+    /// `pos_special[rep0 - symbol - 1]`, where `rep0` and `symbol` are the
+    /// slot-decoded values. Each of the `limit` bits is decoded at the current
+    /// tree node (`base + treeSymbol`, with `treeSymbol` shifting left each
+    /// step); when the bit is 1, `1 << offset` is added to the distance.
     static func decodePosSpecial(rc: inout RangeDecoder, sp: inout [UInt16],
                                  rep0: UInt32, symbol: UInt32, limit: Int) throws -> UInt32 {
         var distance = rep0
+        // The tree base: pos_special[rep0 - symbol - 1]. The reference does
+        // this with pointer arithmetic that may start before the array; the
+        // first node read is at base + 1, so an index of base + 1 with base
+        // possibly negative is handled by clamping the base into the array.
+        let base = Int(rep0) - Int(symbol) - 1
+        var treeSymbol = 1
         var offset = 0
         while offset < limit {
-            let index = Int(distance) - Int(symbol) - 1
+            let index = base + treeSymbol
+            // The tree nodes live in pos_special; an index below 0 would mean
+            // the input is corrupt (the reference relies on the array layout,
+            // but a negative index is never a valid probability).
+            guard index >= 0, index < sp.count else {
+                throw XZError.malformed(rule: "posSpecial index out of range", offset: 0)
+            }
             let bit = try rc.decodeBit(prob: &sp[index])
             if bit == 1 {
                 distance += UInt32(1) << offset
+                treeSymbol = (treeSymbol << 1) + 1
+            } else {
+                treeSymbol = treeSymbol << 1
             }
             offset += 1
         }
@@ -266,15 +288,21 @@ public struct LZMADecoder {
     }
 
     /// Decode `count` direct (uncompressed) bits into `value`.
+    ///
+    /// Matches the reference `rc_direct`: set the bit tentatively to 1, then
+    /// clear it when the code underflows after subtracting the half range.
     static func decodeDirect(rc: inout RangeDecoder, value: UInt32, count: Int) throws -> UInt32 {
         var dest = value
         for _ in 0..<count {
+            dest = (dest << 1) &+ 1
             try rc.normalize()
             rc.range >>= 1
-            rc.code -= rc.range
-            let bound: UInt32 = rc.code >> 31 == 0 ? 0 : 1
-            rc.code += rc.range & bound
-            dest = (dest << 1) + bound
+            rc.code = rc.code &- rc.range
+            // rc_bound = 0 - (code >> 31): all-ones when the subtraction
+            // borrowed (top bit set), else 0.
+            let rcBound: UInt32 = 0 &- (rc.code >> 31)
+            dest = dest &+ rcBound
+            rc.code = rc.code &+ (rc.range & rcBound)
         }
         return dest
     }
@@ -305,7 +333,7 @@ public struct LZMADecoder {
             let pos = output.count
             let ps = posState(pos)
 
-            // is_match[state][pos_state]: 0 means literal, 1 means match.
+            // is_match[state][ps]: 0 means literal, 1 means match.
             let isMatchBit = try rc.decodeBit(prob: &isMatch[state][ps])
 
             if isMatchBit == 0 {

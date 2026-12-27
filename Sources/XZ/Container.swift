@@ -357,6 +357,11 @@ public struct ContainerParser {
         /// The offset just past the stream (the start of the next stream, or
         /// the end of the input).
         public var end: Int
+        /// Each Block's compressed data: its offset in the input and its
+        /// length in bytes. The LZMA2 data of a Block is exactly these bytes;
+        /// the decoder feeds them to the LZMA2 decoder. One entry per Block,
+        /// in the same order as `blocks`.
+        public var blockData: [(offset: Int, length: Int)]
     }
 
     /// Parse one stream at `offset`: the Stream Header, the Block Headers of
@@ -403,6 +408,7 @@ public struct ContainerParser {
         // footprint is its Unpadded Size rounded up to a multiple of four
         // bytes (spec 2.4.1.2).
         var blocks: [BlockHeader] = []
+        var blockData: [(offset: Int, length: Int)] = []
         var pos = afterHeader
         for record in index.records {
             guard pos < indexStart else {
@@ -426,6 +432,20 @@ public struct ContainerParser {
                         offset: Int64(pos))
                 }
             }
+            // The Block's compressed data is the LZMA2 stream: it starts after
+            // the Block Header and runs for (unpadded - header - check) bytes,
+            // or to the Index when the Block Header has no Compressed Size.
+            let dataOffset = pos + block.headerSize
+            let dataLength: Int
+            if let compressed = block.compressedSize {
+                dataLength = Int(compressed)
+            } else {
+                dataLength = unpadded - block.headerSize - check.size
+            }
+            guard dataOffset + dataLength <= indexStart else {
+                throw XZError.malformed(rule: "Block data runs past the Index", offset: Int64(dataOffset))
+            }
+            blockData.append((offset: dataOffset, length: dataLength))
             let padded = (unpadded + 3) & ~3
             guard padded >= 0, pos + padded <= indexStart else {
                 throw XZError.malformed(rule: "Block data runs past the Index", offset: Int64(pos))
@@ -459,14 +479,8 @@ public struct ContainerParser {
             }
             padPos += 1
         }
-        // The Index has one record per Block, so its record count must match
-        // the number of Block Headers parsed (spec 2.4.1.2).
-        guard index.records.count == blocks.count else {
-            throw XZError.malformed(
-                rule: "Index has \(index.records.count) records but \(blocks.count) Block Headers were parsed",
-                offset: Int64(indexStart))
-        }
-        return Stream(check: check, blocks: blocks, index: index, footer: footer, end: streamEnd)
+        return Stream(check: check, blocks: blocks, index: index, footer: footer,
+                      end: streamEnd, blockData: blockData)
     }
 
     /// Find the offset of the Stream Footer at or before `searchEnd`.

@@ -26,6 +26,16 @@
     "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.swiftdeps",
     "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container~partial.swiftmodule"
   },
+  "/Users/agent/.hermes/profiles/geist4/work/Geist4/Sources/XZ/LZMA2Decoder.swift" : {
+    "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMA2Decoder.swiftconstvalues",
+    "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMA2Decoder.d",
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMA2Decoder.dia",
+    "index-unit-output-path" : "/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMA2Decoder.o",
+    "llvm-bc" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMA2Decoder.bc",
+    "object" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMA2Decoder.o",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMA2Decoder.swiftdeps",
+    "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMA2Decoder~partial.swiftmodule"
+  },
   "/Users/agent/.hermes/profiles/geist4/work/Geist4/Sources/XZ/LZMADecoder.swift" : {
     "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.swiftconstvalues",
     "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.d",
