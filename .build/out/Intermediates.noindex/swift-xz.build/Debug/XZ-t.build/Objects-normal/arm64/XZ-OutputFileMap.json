@@ -1,0 +1,19 @@
+{
+  "" : {
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ-primary.dia",
+    "emit-module-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ-primary-emit-module.dia",
+    "pch" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ-primary.swiftdeps"
+  },
+  "/Users/agent/.hermes/profiles/geist4/work/Geist4/Sources/XZ/XZ.swift" : {
+    "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ.swiftconstvalues",
+    "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ.d",
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ.dia",
+    "index-unit-output-path" : "/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ.o",
+    "llvm-bc" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ.bc",
+    "object" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ.o",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ.swiftdeps",
+    "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/XZ~partial.swiftmodule"
+  }
+}

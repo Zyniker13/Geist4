@@ -1,0 +1,4 @@
+module XZ {
+header "XZ-Swift.h"
+export *
+}

@@ -1,0 +1,11 @@
+Target dependency graph (4 targets)
+Target 'AllIncludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'XZTests-product' in project 'swift-xz'
+➜ Dependency on target 'XZTests-product' in project 'swift-xz' via transitive dependency through 'XZTests-test-runner'
+➜ Explicit dependency on target 'XZ-product' in project 'swift-xz'
+➜ Explicit dependency on target 'XZ' in project 'swift-xz'
+Target 'XZ-product' in project 'swift-xz'
+➜ Explicit dependency on target 'XZ' in project 'swift-xz'
+Target 'XZTests-product' in project 'swift-xz'
+➜ Explicit dependency on target 'XZ' in project 'swift-xz'
+Target 'XZ' in project 'swift-xz' (no dependencies)

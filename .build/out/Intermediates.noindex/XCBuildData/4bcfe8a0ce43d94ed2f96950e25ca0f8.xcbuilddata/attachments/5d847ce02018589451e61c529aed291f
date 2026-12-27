@@ -1,0 +1,29 @@
+{
+  "" : {
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/XZTests-primary.dia",
+    "emit-module-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/XZTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/XZTests-primary-emit-module.dia",
+    "pch" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/XZTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/XZTests-primary.swiftdeps"
+  },
+  "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/DerivedSources/test_entry_point.swift" : {
+    "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point.swiftconstvalues",
+    "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point.d",
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point.dia",
+    "index-unit-output-path" : "/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "llvm-bc" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point.bc",
+    "object" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point.swiftdeps",
+    "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point~partial.swiftmodule"
+  },
+  "/Users/agent/.hermes/profiles/geist4/work/Geist4/Tests/XZTests/SkeletonTests.swift" : {
+    "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.swiftconstvalues",
+    "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.d",
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.dia",
+    "index-unit-output-path" : "/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.o",
+    "llvm-bc" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.bc",
+    "object" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.o",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.swiftdeps",
+    "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests~partial.swiftmodule"
+  }
+}
