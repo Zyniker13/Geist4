@@ -124,20 +124,30 @@ public struct LZMADecoder {
     }
 
     /// Update the state after a literal.
+    ///
+    /// The reference's `update_literal`: `state <= STATE_SHORTREP_LIT_LIT (3)`
+    /// resets to 0; otherwise `state <= STATE_LIT_SHORTREP (9)` subtracts 3,
+    /// else subtracts 6.
     mutating func updateLiteral() {
-        state = (state <= 3 ? 0 : (state <= 6 ? state - 3 : state - 6))
+        state = (state <= 3 ? 0 : (state <= 9 ? state - 3 : state - 6))
     }
 
     /// Update the state after a literal when it is known the previous state
     /// was a literal.
+    ///
+    /// The reference's `update_literal_normal`: `state <= 3` resets to 0,
+    /// otherwise subtracts 3.
     mutating func updateLiteralNormal() {
         state = (state <= 3 ? 0 : state - 3)
     }
 
     /// Update the state after a literal when it is known the previous state
     /// was not a literal.
+    ///
+    /// The reference's `update_literal_matched`: `state <= STATE_LIT_SHORTREP
+    /// (9)` subtracts 3, otherwise subtracts 6.
     mutating func updateLiteralMatched() {
-        state = (state <= 6 ? state - 3 : state - 6)
+        state = (state <= 9 ? state - 3 : state - 6)
     }
 
     /// Update the state after a match.
@@ -352,7 +362,8 @@ public struct LZMADecoder {
                 if !useMatchByte {
                     // Literal without match byte: eight bits from subcoder.
                     while symbol < 256 {
-                        let bit = try rc.decodeBit(prob: &literal[subcoder + Int(symbol)])
+                        let node = Int(symbol)
+                        let bit = try rc.decodeBit(prob: &literal[subcoder + node])
                         symbol = (symbol << 1) + bit
                     }
                 } else {
@@ -462,22 +473,29 @@ public struct LZMADecoder {
         return 3 * context
     }
 
-    /// Read a byte from the dictionary at `distance` bytes back from the end.
+    /// Read a byte from the dictionary at `distance` back from the end.
+    ///
+    /// The reference's `dict_get(dict, distance)` returns
+    /// `buf[pos - distance - 1]`, so a distance of D reads the byte D + 1
+    /// positions back (distance 0 is the most recent byte).
     func dictGet(_ output: [UInt8], _ distance: UInt32) -> UInt8 {
-        let index = output.count - Int(distance)
+        let index = output.count - Int(distance) - 1
         guard index >= 0, index < output.count else {
             return 0
         }
         return output[index]
     }
 
-    /// Copy `length` bytes from `distance` bytes back, appending to `output`.
+    /// Copy `length` bytes from `distance` back, appending to `output`.
+    ///
+    /// The reference's `dict_repeat` copies from `buf[pos - distance - 1]`,
+    /// so the first copied byte is at `output.count - distance - 1`.
     static func copyMatch(_ output: inout [UInt8], distance: Int, length: Int) throws {
-        guard distance > 0, distance <= output.count else {
+        guard distance >= 0, distance < output.count else {
             throw XZError.malformed(rule: "match distance out of range", offset: Int64(output.count))
         }
         for _ in 0..<length {
-            let byte = output[output.count - distance]
+            let byte = output[output.count - distance - 1]
             output.append(byte)
         }
     }

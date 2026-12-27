@@ -108,6 +108,16 @@ public struct LZMA2Decoder {
                     lzma = LZMADecoder(lc: decoded.lc, lp: decoded.lp, pb: decoded.pb)
                 } else if needProperties {
                     throw XZError.malformed(rule: "LZMA2 chunk needs properties", offset: Int64(pos))
+                } else if control >= 0xA0 {
+                    // State reset with the old properties (control 0xA0-0xBF):
+                    // the reference calls lzma.reset() with the current
+                    // options, which resets the probabilities and repeat
+                    // distances but keeps lc/lp/pb. Recreate the decoder with
+                    // the current properties to reset its state.
+                    if let props = properties {
+                        let decoded = try LZMAProps.decode(props)
+                        lzma = LZMADecoder(lc: decoded.lc, lp: decoded.lp, pb: decoded.pb)
+                    }
                 }
 
                 guard lzma != nil else {
