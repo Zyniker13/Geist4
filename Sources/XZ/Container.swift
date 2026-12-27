@@ -6,6 +6,17 @@ public enum CheckType: UInt8, Sendable {
     case crc32 = 1
     case crc64 = 4
     case sha256 = 10
+
+    /// The size of this check in bytes, as stored after a Block's compressed
+    /// data (spec 2.1.1.8 and 2.4.1.2).
+    public var size: Int {
+        switch self {
+        case .none: return 0
+        case .crc32: return 4
+        case .crc64: return 8
+        case .sha256: return 32
+        }
+    }
 }
 
 /// The filter flags of a block (spec section 2.4.6.2 and 2.4.6.3).
@@ -366,10 +377,8 @@ public struct ContainerParser {
         // end for a valid Stream Footer.
         let streamEnd = endOfStream(data, afterOffset: offset + 6)
         let footerOffset = try findStreamFooter(data, searchEnd: streamEnd)
-        var blocks: [BlockHeader] = []
-        var pos = afterHeader
-        guard footerOffset >= pos else {
-            throw XZError.truncated(offset: Int64(pos))
+        guard footerOffset >= afterHeader else {
+            throw XZError.truncated(offset: Int64(afterHeader))
         }
         let (footer, _) = try parseStreamFooter(data, offset: footerOffset)
         if footer.check != check {
@@ -379,39 +388,61 @@ public struct ContainerParser {
             throw XZError.malformed(rule: "unknown Backward Size is not supported in 0.1.0", offset: Int64(footerOffset))
         }
         let indexStart = footerOffset - Int(footer.backwardSize)
-        guard indexStart >= pos else {
+        guard indexStart >= afterHeader else {
             throw XZError.malformed(rule: "Backward Size runs past the Block Headers", offset: Int64(footerOffset))
         }
-        // Parse Block Headers until the Index.
-        while pos < indexStart {
-            let (block, afterBlock) = try parseBlockHeader(data, offset: pos, check: check)
+        // Parse the Index first: it holds one record per Block, and each
+        // record's Unpadded Size is exactly that Block's header + check +
+        // compressed size. The Index's Unpadded Sizes therefore give each
+        // Block's footprint without needing to scan the compressed data.
+        let (index, afterIndex) = try parseIndex(data, offset: indexStart, backwardSize: Int(footer.backwardSize))
+        guard afterIndex == footerOffset else {
+            throw XZError.malformed(rule: "Index does not end at the Stream Footer", offset: Int64(afterIndex))
+        }
+        // Walk the Blocks using the Index's Unpadded Sizes. Each Block's
+        // footprint is its Unpadded Size rounded up to a multiple of four
+        // bytes (spec 2.4.1.2).
+        var blocks: [BlockHeader] = []
+        var pos = afterHeader
+        for record in index.records {
+            guard pos < indexStart else {
+                throw XZError.malformed(rule: "Block runs past the Index", offset: Int64(pos))
+            }
+            let (block, _) = try parseBlockHeader(data, offset: pos, check: check)
             blocks.append(block)
-            guard let compressed = block.compressedSize else {
-                // No Compressed Size: the Block runs to the Index.
-                pos = indexStart
-                break
+            // The Unpadded Size must be at least the header plus the check.
+            let unpadded = Int(record.unpaddedSize)
+            guard unpadded >= block.headerSize + check.size else {
+                throw XZError.malformed(rule: "Index Unpadded Size is smaller than the Block Header", offset: Int64(pos))
             }
-            // Skip the Block's compressed data. The data is aligned so that
-            // the next Block Header (or the Index) starts at a multiple of
-            // the Block's padded size; the unpadded size in the Index covers
-            // the header plus the data. Use the Compressed Size plus the
-            // header size, padded to a four-byte boundary.
-            // A Compressed Size that does not fit in an Int, or that runs the
-            // Block past the Index, is malformed.
-            guard compressed <= UInt64(Int.max - block.headerSize) else {
-                throw XZError.malformed(rule: "Compressed Size is too large", offset: Int64(pos))
+            // When the Block Header carries a Compressed Size, it must agree
+            // with the Index's Unpadded Size: unpadded = header + check +
+            // compressed (spec 2.4.1.2). A disagreement is malformed.
+            if let compressed = block.compressedSize {
+                let expected = UInt64(unpadded - block.headerSize - check.size)
+                guard compressed == expected else {
+                    throw XZError.malformed(
+                        rule: "Block Header Compressed Size (\(compressed)) disagrees with the Index Unpadded Size",
+                        offset: Int64(pos))
+                }
             }
-            let dataSize = Int(compressed)
-            let unpadded = block.headerSize + dataSize
             let padded = (unpadded + 3) & ~3
             guard padded >= 0, pos + padded <= indexStart else {
                 throw XZError.malformed(rule: "Block data runs past the Index", offset: Int64(pos))
             }
             pos = pos + padded
         }
-        let (index, afterIndex) = try parseIndex(data, offset: indexStart, backwardSize: Int(footer.backwardSize))
-        guard afterIndex == footerOffset else {
-            throw XZError.malformed(rule: "Index does not end at the Stream Footer", offset: Int64(afterIndex))
+        guard pos == indexStart else {
+            throw XZError.malformed(
+                rule: "Blocks end at \(pos) but the Index starts at \(indexStart)",
+                offset: Int64(pos))
+        }
+        // The Index has one record per Block, so its record count must match
+        // the number of Block Headers parsed (spec 2.4.1.2).
+        guard index.records.count == blocks.count else {
+            throw XZError.malformed(
+                rule: "Index has \(index.records.count) records but \(blocks.count) Block Headers were parsed",
+                offset: Int64(indexStart))
         }
         // Stream Padding sits between the footer and the next stream (or the
         // end of the data). It must be zero bytes and a multiple of four

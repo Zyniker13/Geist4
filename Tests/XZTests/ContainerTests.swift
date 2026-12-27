@@ -189,6 +189,20 @@ final class ContainerTests: XCTestCase {
         XCTAssertThrowsError(try ContainerParser.parseStreams(data))
     }
 
+    /// A Block Header whose Compressed Size disagrees with the Index's
+    /// Unpadded Size is rejected (spec 2.4.1.2): the Index is authoritative
+    /// for the Block's footprint.
+    func test_compressedSizeDisagreesWithIndex() throws {
+        // good-1-block_header-1.xz has one Block whose Block Header carries a
+        // Compressed Size and whose Index Unpadded Size matches it. Flip a
+        // byte in the Block Header's Compressed Size field (offset 14, just
+        // after the size byte and flags) so the two disagree; the parser must
+        // reject the stream.
+        var good = try referenceBytes("good-1-block_header-1.xz")
+        good[14] ^= 0x01
+        XCTAssertThrowsError(try ContainerParser.parseStreams(good))
+    }
+
     /// Loads a reference file from the vendored test files.
     private func referenceBytes(_ name: String) throws -> [UInt8] {
         let url = URL(fileURLWithPath: "vendor/xz/tests/files").appendingPathComponent(name)
