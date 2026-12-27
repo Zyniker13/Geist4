@@ -16,6 +16,16 @@
     "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point.swiftdeps",
     "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/test_entry_point~partial.swiftmodule"
   },
+  "/Users/agent/.hermes/profiles/geist4/work/Geist4/Tests/XZTests/ConformanceHarnessTests.swift" : {
+    "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/ConformanceHarnessTests.swiftconstvalues",
+    "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/ConformanceHarnessTests.d",
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/ConformanceHarnessTests.dia",
+    "index-unit-output-path" : "/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/ConformanceHarnessTests.o",
+    "llvm-bc" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/ConformanceHarnessTests.bc",
+    "object" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/ConformanceHarnessTests.o",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/ConformanceHarnessTests.swiftdeps",
+    "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/ConformanceHarnessTests~partial.swiftmodule"
+  },
   "/Users/agent/.hermes/profiles/geist4/work/Geist4/Tests/XZTests/SkeletonTests.swift" : {
     "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.swiftconstvalues",
     "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZTests-p.build/Objects-normal/arm64/SkeletonTests.d",

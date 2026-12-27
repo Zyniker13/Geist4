@@ -5,11 +5,11 @@
       "name" : "swift-xz",
       "path" : "/Users/agent/.hermes/profiles/geist4/work/Geist4",
       "projects" : [
-        "5df5b4aac25012a3621a0a3d0bc60342f146501b83be68226bc48982928548b4",
+        "90b108464d58c351d382188779b3d2d9d2dae0a3f159697c0e5cfbef0d84174c",
         "fb61942e461b89d9e4ce2a55d564f62fdb6bf0451e88c62916771d4f944fe0f9"
       ]
     },
-    "signature" : "3e1ca83ee4ae88880bc7ee20708ffdc492ce470eeb890f270d26ce50af6b2193",
+    "signature" : "e6d4494d8ad386368d977379fbf568ea41f7f14d4c7c6a1f2c5e81bd92e1c167",
     "type" : "workspace"
   },
   {
@@ -207,6 +207,14 @@
               {
                 "fileType" : "sourcecode.swift",
                 "guid" : "PACKAGE:geist4::MAINGROUP::REF_2::REF_0",
+                "name" : "ConformanceHarnessTests.swift",
+                "path" : "ConformanceHarnessTests.swift",
+                "sourceTree" : "<group>",
+                "type" : "file"
+              },
+              {
+                "fileType" : "sourcecode.swift",
+                "guid" : "PACKAGE:geist4::MAINGROUP::REF_2::REF_1",
                 "name" : "SkeletonTests.swift",
                 "path" : "SkeletonTests.swift",
                 "sourceTree" : "<group>",
@@ -266,7 +274,7 @@
       "projectIsPackage" : "true",
       "projectName" : "swift-xz",
       "targets" : [
-        "49ecde084a18855d8dd8c02cde910d8d9c14c2e6a1fcd82ea77c723836431d94",
+        "e95759d8989e98951cf6259731ccbc6bc655a9f8d9f7f08df5611cc521adce29",
         "4ed3fa3536ce800f634b0cba4b80c0eb8ec3fbbed9c58b70c2af42c66e38cbe1",
         "a8a2778397e458ea863959d0ae7ecfd9b1c1d9bd20ff260c8269f922db11b6a7",
         "7b832617550f7c54ddb27a10ba13d2883eeb54c4e98fc60f52181e79c3815a9f",
@@ -275,7 +283,7 @@
         "5932719166c11abf50c5d5be7763895f06989e00433454464b7ed0623f47c971"
       ]
     },
-    "signature" : "5df5b4aac25012a3621a0a3d0bc60342f146501b83be68226bc48982928548b4",
+    "signature" : "90b108464d58c351d382188779b3d2d9d2dae0a3f159697c0e5cfbef0d84174c",
     "type" : "project"
   },
   {
@@ -458,6 +466,15 @@
 
               ],
               "removeHeadersOnCopy" : "false"
+            },
+            {
+              "codeSignOnCopy" : "false",
+              "fileReference" : "PACKAGE:geist4::MAINGROUP::REF_2::REF_1",
+              "guid" : "PACKAGE-PRODUCT:geist4_XZTests.XZTests::BUILDPHASE_0::1",
+              "platformFilters" : [
+
+              ],
+              "removeHeadersOnCopy" : "false"
             }
           ],
           "guid" : "PACKAGE-PRODUCT:geist4_XZTests.XZTests::BUILDPHASE_0",
@@ -501,7 +518,7 @@
       "productTypeIdentifier" : "com.apple.product-type.bundle.unit-test",
       "type" : "standard"
     },
-    "signature" : "49ecde084a18855d8dd8c02cde910d8d9c14c2e6a1fcd82ea77c723836431d94",
+    "signature" : "e95759d8989e98951cf6259731ccbc6bc655a9f8d9f7f08df5611cc521adce29",
     "type" : "target"
   },
   {
