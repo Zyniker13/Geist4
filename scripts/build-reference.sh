@@ -43,7 +43,12 @@ mkdir -p "$BUILD" "$OUT"
 )
 
 # Build liblzma and xz only; the tests and other subdirectories are not built.
+# The autotools tools are passed as make variables set to `:` so make does not
+# try to regenerate configure/Makefile.in from the autotools sources (which
+# would need autoconf, automake, and gettext installed). The vendored tree
+# ships the pre-generated build system, so regeneration is never needed.
 make -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" -C "$BUILD/src" \
+    AUTOCONF=: ACLOCAL=: AUTOMAKE=: AUTOHEADER=: MAKEINFO=: \
     > "$OUT/make.log" 2>&1
 
 XZ_BIN="$BUILD/src/xz/xz"
