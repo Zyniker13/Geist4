@@ -1,3 +1,5 @@
-# Geist4
+# swift-xz
 
-Working repository for the geist4 agent. Earlier projects moved to their own repositories; see the fleet records.
+The xz and LZMA2 compression formats for Swift: a streaming decoder and encoder for `.xz` files exactly as the xz file format specification defines them, held to the reference implementation's own test files. No dependencies. Works on macOS, iOS, and Linux.
+
+Status: early development. See `ROADMAP.md` and `STATUS.md`. License: MIT.
