@@ -5,11 +5,11 @@
       "name" : "swift-xz",
       "path" : "/Users/agent/.hermes/profiles/geist4/work/Geist4",
       "projects" : [
-        "527a3c0031acaacd3d395e2990549ffafca02f0c2ec1bc9cb56dc905cea8d50f",
+        "8ac7eb08808b07331250d8e46c3d67478d3681972952657f86a2fb5134599ccf",
         "fb61942e461b89d9e4ce2a55d564f62fdb6bf0451e88c62916771d4f944fe0f9"
       ]
     },
-    "signature" : "abc4fcfffa1238281528942e939abe6b4d0c069f4be24adcdbfde2ed0daa2f44",
+    "signature" : "ef2b5c7ca67622f3dadadc4603a765869494faecf32e22d83f9444e1a94a9309",
     "type" : "workspace"
   },
   {
@@ -223,6 +223,14 @@
               {
                 "fileType" : "sourcecode.swift",
                 "guid" : "PACKAGE:geist4::MAINGROUP::REF_2::REF_2",
+                "name" : "ContainerTests.swift",
+                "path" : "ContainerTests.swift",
+                "sourceTree" : "<group>",
+                "type" : "file"
+              },
+              {
+                "fileType" : "sourcecode.swift",
+                "guid" : "PACKAGE:geist4::MAINGROUP::REF_2::REF_3",
                 "name" : "SkeletonTests.swift",
                 "path" : "SkeletonTests.swift",
                 "sourceTree" : "<group>",
@@ -230,7 +238,7 @@
               },
               {
                 "fileType" : "sourcecode.swift",
-                "guid" : "PACKAGE:geist4::MAINGROUP::REF_2::REF_3",
+                "guid" : "PACKAGE:geist4::MAINGROUP::REF_2::REF_4",
                 "name" : "VLITests.swift",
                 "path" : "VLITests.swift",
                 "sourceTree" : "<group>",
@@ -256,6 +264,14 @@
               {
                 "fileType" : "sourcecode.swift",
                 "guid" : "PACKAGE:geist4::MAINGROUP::REF_3::REF_1",
+                "name" : "Container.swift",
+                "path" : "Container.swift",
+                "sourceTree" : "<group>",
+                "type" : "file"
+              },
+              {
+                "fileType" : "sourcecode.swift",
+                "guid" : "PACKAGE:geist4::MAINGROUP::REF_3::REF_2",
                 "name" : "VLI.swift",
                 "path" : "VLI.swift",
                 "sourceTree" : "<group>",
@@ -263,7 +279,7 @@
               },
               {
                 "fileType" : "sourcecode.swift",
-                "guid" : "PACKAGE:geist4::MAINGROUP::REF_3::REF_2",
+                "guid" : "PACKAGE:geist4::MAINGROUP::REF_3::REF_3",
                 "name" : "XZ.swift",
                 "path" : "XZ.swift",
                 "sourceTree" : "<group>",
@@ -289,6 +305,14 @@
               {
                 "fileType" : "sourcecode.swift",
                 "guid" : "PACKAGE:geist4::MAINGROUP::REF_4::REF_1",
+                "name" : "Container.swift",
+                "path" : "Container.swift",
+                "sourceTree" : "<group>",
+                "type" : "file"
+              },
+              {
+                "fileType" : "sourcecode.swift",
+                "guid" : "PACKAGE:geist4::MAINGROUP::REF_4::REF_2",
                 "name" : "VLI.swift",
                 "path" : "VLI.swift",
                 "sourceTree" : "<group>",
@@ -296,7 +320,7 @@
               },
               {
                 "fileType" : "sourcecode.swift",
-                "guid" : "PACKAGE:geist4::MAINGROUP::REF_4::REF_2",
+                "guid" : "PACKAGE:geist4::MAINGROUP::REF_4::REF_3",
                 "name" : "XZ.swift",
                 "path" : "XZ.swift",
                 "sourceTree" : "<group>",
@@ -322,16 +346,16 @@
       "projectIsPackage" : "true",
       "projectName" : "swift-xz",
       "targets" : [
-        "069b80c52999bdec5245f91362ab9426be93793758fb3bf25f9f4af810be7229",
+        "32a89015e272ae9c019b2e7a8a908a0ddbad75041aef9e8476493db9404c1074",
         "4ed3fa3536ce800f634b0cba4b80c0eb8ec3fbbed9c58b70c2af42c66e38cbe1",
         "a8a2778397e458ea863959d0ae7ecfd9b1c1d9bd20ff260c8269f922db11b6a7",
         "7b832617550f7c54ddb27a10ba13d2883eeb54c4e98fc60f52181e79c3815a9f",
-        "9bda4319cce8c2fd5a99d7cb21646b63335ab3debbcfbb73d2a6b75f13ff0087",
-        "5b7eb46e41f61cb5e473663a7d48d9927f3136aca3f6ab3cc9b0a70637a8be73",
+        "b37c066184da8e4f4f18de4d2bee1214fb8f5285b44a9e27c1b46fee61a80391",
+        "07e3e739acbee0dc48f0d56bf66226e5edcb43f6b8c5c5f6ffd54ca8db19d169",
         "5932719166c11abf50c5d5be7763895f06989e00433454464b7ed0623f47c971"
       ]
     },
-    "signature" : "527a3c0031acaacd3d395e2990549ffafca02f0c2ec1bc9cb56dc905cea8d50f",
+    "signature" : "8ac7eb08808b07331250d8e46c3d67478d3681972952657f86a2fb5134599ccf",
     "type" : "project"
   },
   {
@@ -541,6 +565,15 @@
 
               ],
               "removeHeadersOnCopy" : "false"
+            },
+            {
+              "codeSignOnCopy" : "false",
+              "fileReference" : "PACKAGE:geist4::MAINGROUP::REF_2::REF_4",
+              "guid" : "PACKAGE-PRODUCT:geist4_XZTests.XZTests::BUILDPHASE_0::4",
+              "platformFilters" : [
+
+              ],
+              "removeHeadersOnCopy" : "false"
             }
           ],
           "guid" : "PACKAGE-PRODUCT:geist4_XZTests.XZTests::BUILDPHASE_0",
@@ -584,7 +617,7 @@
       "productTypeIdentifier" : "com.apple.product-type.bundle.unit-test",
       "type" : "standard"
     },
-    "signature" : "069b80c52999bdec5245f91362ab9426be93793758fb3bf25f9f4af810be7229",
+    "signature" : "32a89015e272ae9c019b2e7a8a908a0ddbad75041aef9e8476493db9404c1074",
     "type" : "target"
   },
   {
@@ -943,6 +976,15 @@
 
               ],
               "removeHeadersOnCopy" : "false"
+            },
+            {
+              "codeSignOnCopy" : "false",
+              "fileReference" : "PACKAGE:geist4::MAINGROUP::REF_3::REF_3",
+              "guid" : "PACKAGE-TARGET:XZ::BUILDPHASE_0::3",
+              "platformFilters" : [
+
+              ],
+              "removeHeadersOnCopy" : "false"
             }
           ],
           "guid" : "PACKAGE-TARGET:XZ::BUILDPHASE_0",
@@ -969,7 +1011,7 @@
       "productTypeIdentifier" : "org.swift.product-type.library.static",
       "type" : "standard"
     },
-    "signature" : "9bda4319cce8c2fd5a99d7cb21646b63335ab3debbcfbb73d2a6b75f13ff0087",
+    "signature" : "b37c066184da8e4f4f18de4d2bee1214fb8f5285b44a9e27c1b46fee61a80391",
     "type" : "target"
   },
   {
@@ -1265,6 +1307,15 @@
 
               ],
               "removeHeadersOnCopy" : "false"
+            },
+            {
+              "codeSignOnCopy" : "false",
+              "fileReference" : "PACKAGE:geist4::MAINGROUP::REF_4::REF_3",
+              "guid" : "PACKAGE-TARGET:XZ-BCF84-dynamic::BUILDPHASE_0::3",
+              "platformFilters" : [
+
+              ],
+              "removeHeadersOnCopy" : "false"
             }
           ],
           "guid" : "PACKAGE-TARGET:XZ-BCF84-dynamic::BUILDPHASE_0",
@@ -1290,7 +1341,7 @@
       "productTypeIdentifier" : "com.apple.product-type.library.dynamic",
       "type" : "standard"
     },
-    "signature" : "5b7eb46e41f61cb5e473663a7d48d9927f3136aca3f6ab3cc9b0a70637a8be73",
+    "signature" : "07e3e739acbee0dc48f0d56bf66226e5edcb43f6b8c5c5f6ffd54ca8db19d169",
     "type" : "target"
   },
   {

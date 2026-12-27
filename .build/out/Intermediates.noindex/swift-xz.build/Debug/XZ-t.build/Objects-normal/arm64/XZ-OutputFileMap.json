@@ -16,6 +16,16 @@
     "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Checksum.swiftdeps",
     "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Checksum~partial.swiftmodule"
   },
+  "/Users/agent/.hermes/profiles/geist4/work/Geist4/Sources/XZ/Container.swift" : {
+    "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.swiftconstvalues",
+    "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.d",
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.dia",
+    "index-unit-output-path" : "/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.o",
+    "llvm-bc" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.bc",
+    "object" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.o",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.swiftdeps",
+    "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container~partial.swiftmodule"
+  },
   "/Users/agent/.hermes/profiles/geist4/work/Geist4/Sources/XZ/VLI.swift" : {
     "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/VLI.swiftconstvalues",
     "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/VLI.d",
