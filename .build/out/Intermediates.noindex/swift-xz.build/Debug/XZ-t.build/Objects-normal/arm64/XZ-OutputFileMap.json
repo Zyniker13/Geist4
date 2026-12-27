@@ -26,6 +26,16 @@
     "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container.swiftdeps",
     "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/Container~partial.swiftmodule"
   },
+  "/Users/agent/.hermes/profiles/geist4/work/Geist4/Sources/XZ/LZMADecoder.swift" : {
+    "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.swiftconstvalues",
+    "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.d",
+    "diagnostics" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.dia",
+    "index-unit-output-path" : "/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.o",
+    "llvm-bc" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.bc",
+    "object" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.o",
+    "swift-dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder.swiftdeps",
+    "swiftmodule" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/LZMADecoder~partial.swiftmodule"
+  },
   "/Users/agent/.hermes/profiles/geist4/work/Geist4/Sources/XZ/RangeDecoder.swift" : {
     "const-values" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/RangeDecoder.swiftconstvalues",
     "dependencies" : "/Users/agent/.hermes/profiles/geist4/work/Geist4/.build/out/Intermediates.noindex/swift-xz.build/Debug/XZ-t.build/Objects-normal/arm64/RangeDecoder.d",
