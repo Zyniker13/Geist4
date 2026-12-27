@@ -5,51 +5,52 @@
 #
 #   scripts/build-reference.sh [output-dir]
 #
-# Uses the runner's C compiler (no setup action). Builds the liblzma and xz
-# sources from vendor/xz/ with a minimal configure, then places the `xz`
-# binary in the output dir (default: .build/reference).
+# Uses the runner's C compiler and the vendored, pre-generated build system
+# (vendor/xz/configure and its Makefile.in files), so no autotools need be
+# installed. Builds liblzma and xz with `make -C src` (the tests and other
+# optional subdirectories are not built). The `xz` binary is placed in the
+# output dir (default: .build/reference).
 set -eu
 cd "$(dirname "$0")/.."
+REPO="$PWD"
 
 OUT="${1:-.build/reference}"
 SRC="vendor/xz"
-mkdir -p "$OUT"
-
-if [ ! -d "$SRC/src/liblzma" ]; then
-    echo "build-reference: $SRC/src/liblzma not found; vendor the sources first" >&2
-    exit 1
-fi
-
 BUILD="$OUT/build"
-rm -rf "$BUILD"
-mkdir -p "$BUILD"
+# Resolve OUT to an absolute path so the log redirects work whether the
+# caller passed a relative or absolute output dir.
+case "$OUT" in
+    /*) ;;
+    *) OUT="$REPO/$OUT" ;;
+esac
+BUILD="$OUT/build"
 
-# Configure and build liblzma, then xz, from the vendored sources. The
-# vendored tree is a git checkout, so autogen may be needed; fall back to a
-# direct compile if configure is not present.
-if [ -x "$SRC/configure" ]; then
-    ( cd "$BUILD" && "$SRC/configure" --disable-shared --enable-static \
-        --disable-doc --disable-tests CC="${CC:-cc}" )
-    ( cd "$BUILD" && make -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" \
-        -C src/liblzma xz -C src/xz xz )
-elif [ -f "$SRC/autogen.sh" ]; then
-    ( cd "$SRC" && sh autogen.sh )
-    ( cd "$BUILD" && "$SRC/configure" --disable-shared --enable-static \
-        --disable-doc --disable-tests CC="${CC:-cc}" )
-    ( cd "$BUILD" && make -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" )
-else
-    echo "build-reference: no configure or autogen.sh in $SRC" >&2
+if [ ! -x "$REPO/$SRC/configure" ]; then
+    echo "build-reference: $SRC/configure not found or not executable" >&2
     exit 1
 fi
 
-# Locate the built xz binary.
-XZ_BIN=""
-for cand in "$BUILD/src/xz/xz" "$BUILD/src/xz/.libs/xz" "$BUILD/xz"; do
-    if [ -x "$cand" ]; then XZ_BIN="$cand"; break; fi
-done
-if [ -z "$XZ_BIN" ]; then
-    echo "build-reference: could not find the built xz binary" >&2
+rm -rf "$BUILD"
+mkdir -p "$BUILD" "$OUT"
+
+# Configure out of tree. --disable-nls keeps the build from needing gettext;
+# the vendored po/ build files satisfy config.status either way.
+(
+    cd "$BUILD"
+    "$REPO/$SRC/configure" --srcdir="$REPO/$SRC" \
+        --disable-shared --enable-static --disable-doc --disable-nls \
+        CC="${CC:-cc}" > "$OUT/configure.log" 2>&1
+)
+
+# Build liblzma and xz only; the tests and other subdirectories are not built.
+make -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" -C "$BUILD/src" \
+    > "$OUT/make.log" 2>&1
+
+XZ_BIN="$BUILD/src/xz/xz"
+if [ ! -x "$XZ_BIN" ]; then
+    echo "build-reference: the xz binary was not built; see $OUT/make.log" >&2
+    tail -20 "$OUT/make.log" >&2 || true
     exit 1
 fi
 cp "$XZ_BIN" "$OUT/xz"
-echo "build-reference: built $OUT/xz"
+echo "build-reference: built $OUT/xz ($("$OUT/xz" --version | head -1))"
