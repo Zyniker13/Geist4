@@ -359,20 +359,15 @@ public struct ContainerParser {
     /// - Throws: `XZError` when the stream is malformed.
     public static func parseStream(_ data: [UInt8], offset: Int) throws -> Stream {
         let (check, afterHeader) = try parseStreamHeader(data, offset: offset)
-        // The footer is at the end of the stream; its Backward Size gives the
-        // size of the Index and Stream Padding, so the Index starts at
-        // (stream end - 12 - backwardSize). We don't know the stream end yet,
-        // so parse blocks first using their Compressed Sizes, then locate the
-        // index from the end.
+        // The footer is the last 12 bytes of the stream's footer-to-index
+        // region, but Stream Padding may sit between the footer and the next
+        // stream. Find the stream's end (where the next header magic begins or
+        // the data ends), then locate the footer by scanning backward from the
+        // end for a valid Stream Footer.
+        let streamEnd = endOfStream(data, afterOffset: offset + 6)
+        let footerOffset = try findStreamFooter(data, searchEnd: streamEnd)
         var blocks: [BlockHeader] = []
         var pos = afterHeader
-        // Parse block headers while there is room for at least a block header
-        // and we have not reached the index. The index starts at
-        // (dataEnd - 12 - backwardSize), but backwardSize is unknown until the
-        // footer is read. Read the footer first to learn the index start.
-        // The footer is the last 12 bytes of the stream; for a single stream
-        // that is the end of the data.
-        let footerOffset = data.count - 12
         guard footerOffset >= pos else {
             throw XZError.truncated(offset: Int64(pos))
         }
@@ -418,6 +413,21 @@ public struct ContainerParser {
         guard afterIndex == footerOffset else {
             throw XZError.malformed(rule: "Index does not end at the Stream Footer", offset: Int64(afterIndex))
         }
+        // Stream Padding sits between the footer and the next stream (or the
+        // end of the data). It must be zero bytes and a multiple of four
+        // bytes long (spec 2.1.1.6).
+        let paddingStart = footerOffset + 12
+        let paddingLength = streamEnd - paddingStart
+        guard paddingLength >= 0, paddingLength % 4 == 0 else {
+            throw XZError.malformed(rule: "Stream Padding is not a multiple of four bytes", offset: Int64(paddingStart))
+        }
+        var padPos = paddingStart
+        while padPos < streamEnd {
+            if data[padPos] != 0x00 {
+                throw XZError.malformed(rule: "non-zero Stream Padding", offset: Int64(padPos))
+            }
+            padPos += 1
+        }
         // The Index has one record per Block, so its record count must match
         // the number of Block Headers parsed (spec 2.4.1.2).
         guard index.records.count == blocks.count else {
@@ -425,6 +435,63 @@ public struct ContainerParser {
                 rule: "Index has \(index.records.count) records but \(blocks.count) Block Headers were parsed",
                 offset: Int64(indexStart))
         }
-        return Stream(check: check, blocks: blocks, index: index, footer: footer, end: footerOffset + 12)
+        return Stream(check: check, blocks: blocks, index: index, footer: footer, end: streamEnd)
+    }
+
+    /// Find the offset of the Stream Footer at or before `searchEnd`.
+    ///
+    /// The footer is 12 bytes ending with the footer magic. Scan backward from
+    /// `searchEnd` for a position whose 12 bytes parse as a valid footer; the
+    /// first valid one is the stream's footer. Stream Padding may sit between
+    /// the footer and `searchEnd`.
+    ///
+    /// - Throws: `XZError` when no valid footer is found.
+    private static func findStreamFooter(_ data: [UInt8], searchEnd: Int) throws -> Int {
+        var pos = searchEnd - 12
+        while pos >= 0 {
+            if let _ = try? parseStreamFooter(data, offset: pos) {
+                return pos
+            }
+            pos -= 1
+        }
+        throw XZError.malformed(rule: "no valid Stream Footer found", offset: Int64(searchEnd))
+    }
+
+    /// Find the end of the stream that starts at `offset`: the position just
+    /// past its Stream Footer. For concatenated streams the stream ends where
+    /// the next Stream Header magic begins; otherwise it ends at the data.
+    ///
+    /// The scan starts at `afterOffset`, just past the first stream's magic,
+    /// so the stream's own header is not mistaken for the next one.
+    private static func endOfStream(_ data: [UInt8], afterOffset: Int) -> Int {
+        var pos = afterOffset
+        while pos + 6 <= data.count {
+            if Array(data[pos..<pos + 6]) == headerMagic {
+                return pos
+            }
+            pos += 1
+        }
+        return data.count
+    }
+
+    /// Parse every stream in `data`, which may hold several streams
+    /// concatenated back to back (spec 2.1.1.1 and the reference README's
+    /// "concatenated" cases).
+    ///
+    /// - Returns: the streams, in order.
+    /// - Throws: `XZError` when any stream is malformed.
+    public static func parseStreams(_ data: [UInt8]) throws -> [Stream] {
+        var streams: [Stream] = []
+        var offset = 0
+        while offset < data.count {
+            // A stream starts with the Stream Header magic. Skip any leading
+            // zero bytes only at the very start is not allowed; the spec says
+            // streams are concatenated with no separator, so a stream must
+            // start exactly where the previous one ended.
+            let stream = try parseStream(data, offset: offset)
+            streams.append(stream)
+            offset = stream.end
+        }
+        return streams
     }
 }

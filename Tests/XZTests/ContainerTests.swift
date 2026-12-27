@@ -165,6 +165,30 @@ final class ContainerTests: XCTestCase {
         XCTAssertThrowsError(try ContainerParser.parseStream(data, offset: 0))
     }
 
+    /// Two streams concatenated with no padding parse as two streams.
+    func test_referenceConcatEmpty() throws {
+        let data = try referenceBytes("good-0cat-empty.xz")
+        let streams = try ContainerParser.parseStreams(data)
+        XCTAssertEqual(streams.count, 2)
+        XCTAssertEqual(streams.last?.end, data.count)
+    }
+
+    /// Two streams concatenated with four-byte Stream Padding parse as two
+    /// streams.
+    func test_referenceConcatPadded() throws {
+        let data = try referenceBytes("good-0catpad-empty.xz")
+        let streams = try ContainerParser.parseStreams(data)
+        XCTAssertEqual(streams.count, 2)
+        XCTAssertEqual(streams.last?.end, data.count)
+    }
+
+    /// Two streams with five-byte Stream Padding are rejected: the padding is
+    /// not a multiple of four bytes.
+    func test_referenceConcatBadPadding() throws {
+        let data = try referenceBytes("bad-0catpad-empty.xz")
+        XCTAssertThrowsError(try ContainerParser.parseStreams(data))
+    }
+
     /// Loads a reference file from the vendored test files.
     private func referenceBytes(_ name: String) throws -> [UInt8] {
         let url = URL(fileURLWithPath: "vendor/xz/tests/files").appendingPathComponent(name)
