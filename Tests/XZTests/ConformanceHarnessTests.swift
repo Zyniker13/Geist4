@@ -1,4 +1,5 @@
 import Foundation
+import XZ
 import XCTest
 
 /// M0 conformance harness: runs every conformance case (the vendored
@@ -85,11 +86,8 @@ final class ConformanceHarnessTests: XCTestCase {
         var listedButPassing: [String] = []
 
         for c in cases {
-            // At M0 the decoder is a stub that cannot decode anything, so it
-            // reports "not implemented", which matches no expected outcome:
-            // every case genuinely fails and is listed. Later milestones
-            // replace `decode` with the real decoder.
-            let result = decodeStub(c.path)
+            // Decode the case with the real decoder and classify the outcome.
+            let result = decodeOutcome(c.path)
             let ok = result == c.outcome
             if ok {
                 passed.append(c.name)
@@ -118,10 +116,23 @@ final class ConformanceHarnessTests: XCTestCase {
         }
     }
 
-    /// Placeholder decode. At M0 there is no decoder, so every case reports
-    /// "not implemented", which matches no expected outcome and every case
-    /// fails. Later milestones replace this with the real decoder.
-    private func decodeStub(_ path: URL) -> String {
-        return "not implemented"
+    /// Decode a file and classify the outcome: "ok" when it decodes,
+    /// "unsupported" when it uses a filter or check this version does not
+    /// support, and "error" for any other failure.
+    private func decodeOutcome(_ path: URL) -> String {
+        guard let data = try? Data(contentsOf: path) else { return "error" }
+        do {
+            _ = try XZLibrary().decode([UInt8](data))
+            return "ok"
+        } catch let error as XZError {
+            switch error {
+            case .unsupportedFilter:
+                return "unsupported"
+            default:
+                return "error"
+            }
+        } catch {
+            return "error"
+        }
     }
 }
