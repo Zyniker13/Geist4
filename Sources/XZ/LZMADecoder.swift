@@ -33,10 +33,10 @@ public struct LZMADecoder {
     /// The recent-event state (0...11).
     public var state: Int = 0
     /// The distances of the last four matches.
-    public var rep0: UInt32 = 0xFFFFFFFF
-    public var rep1: UInt32 = 0xFFFFFFFF
-    public var rep2: UInt32 = 0xFFFFFFFF
-    public var rep3: UInt32 = 0xFFFFFFFF
+    public var rep0: UInt32 = 0
+    public var rep1: UInt32 = 0
+    public var rep2: UInt32 = 0
+    public var rep3: UInt32 = 0
 
     // MARK: - Probability arrays
 

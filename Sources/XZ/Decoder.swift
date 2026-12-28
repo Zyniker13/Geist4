@@ -157,15 +157,18 @@ enum DeltaFilter {
         }
         var output: [UInt8] = []
         output.reserveCapacity(input.count)
-        // history[i] holds the decoded byte at position (i - distance) mod 256.
+        // The reference's delta decoder keeps a 256-byte history and a `pos`
+        // that starts at 0 and DECREMENTS (wrapping) with each byte:
+        //   buffer[i] += history[(distance + pos) & 0xFF]
+        //   history[pos-- & 0xFF] = buffer[i]
         var history = [UInt8](repeating: 0, count: 256)
-        var pos = 0
+        var pos: UInt8 = 0
         for byte in input {
-            let histIndex = (distance + pos) & 0xFF
-            let decoded = byte &+ history[histIndex]
+            let histIndex = Int(distance) &+ Int(pos)
+            let decoded = byte &+ history[histIndex & 0xFF]
             output.append(decoded)
-            history[pos & 0xFF] = decoded
-            pos += 1
+            history[Int(pos)] = decoded
+            pos = pos &- 1
         }
         return output
     }

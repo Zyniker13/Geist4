@@ -12,7 +12,6 @@ bad-2-index-2.xz corruption not detected by the decoder
 bad-3-index-uncomp-overflow.xz corruption not detected by the decoder
 good-1-arm64-lzma2-1.xz BCJ filter not implemented
 good-1-arm64-lzma2-2.xz BCJ filter not implemented
-good-1-delta-lzma2.tiff.xz LZMA2 match decode diverges (delta-chain file)
 good-1-empty-bcj-lzma2.xz BCJ filter not implemented
 good-1-v0-trailing-1.lz raw LZMA stream (no xz container) not supported yet
 good-1-v0.lz raw LZMA stream (no xz container) not supported yet
@@ -28,19 +27,3 @@ good-unknown_size-with_eopm.lzma raw LZMA stream (no xz container) not supported
 unsupported-1-v234.lz raw LZMA stream (no xz container) not supported yet
 unsupported-block_header.xz unsupported filter/check not classified as unsupported
 unsupported-check.xz unsupported filter/check not classified as unsupported
-all-zero-p0-crc32.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p0-crc64.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p0-none.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p0-sha256.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p1-crc32.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p1-crc64.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p1-none.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p1-sha256.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p6e-crc32.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p6e-crc64.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p6e-none.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p6e-sha256.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p9e-crc32.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p9e-crc64.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p9e-none.xz LZMA2 match decode diverges on highly repetitive input
-all-zero-p9e-sha256.xz LZMA2 match decode diverges on highly repetitive input
